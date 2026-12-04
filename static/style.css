@@ -266,3 +266,16 @@ footer.site{background:#1f1d1b;color:#b5a596;padding:52px 0 28px;font-size:14px}
 .menu>li>a{white-space:nowrap;padding:10px 9px;font-size:14px}
 .nav-right .btn,.search-btn{white-space:nowrap}
 @media (max-width:1260px){.menu,.nav-right .btn{display:none}.burger{display:block}}
+.contact-wrap{grid-template-columns:200px 200px 1fr}
+.contact-wrap .contact-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+.contact-wrap .ct{padding:16px 18px}
+.ct.hl{background:var(--orange);border-color:var(--orange);color:#fff}
+.ct.hl small{color:#FBF4EE}
+.mtk{align-items:center}
+.mtk-qr{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px 12px 8px 8px;color:var(--ink)}
+.mtk-qr img{width:84px;height:84px}
+.mtk-qr span{font-size:13px;font-weight:600;line-height:1.35}
+@media (max-width:980px){.contact-wrap{grid-template-columns:1fr 1fr}.contact-wrap .contact-grid{grid-column:1/-1}.contact-wrap .qr{max-width:none}}
+.contact-wrap .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ct div{overflow-wrap:anywhere}
+@media (max-width:600px){.contact-wrap .contact-grid{grid-template-columns:minmax(0,1fr)}}

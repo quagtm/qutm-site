@@ -78,7 +78,7 @@ function layout({ title, desc, body, active = "", canonical = "/" }) {
 </head><body>
 <div class="topbar"><div class="wrap">
   <span>${esc(cfg.role)}${cfg.company ? " - " + esc(cfg.company) : ""} · Hotline/Zalo: <a href="tel:${cfg.phone.replace(/\s/g, "")}">${esc(cfg.phone)}</a> - <a href="tel:${cfg.phone2.replace(/\s/g, "")}">${esc(cfg.phone2)}</a></span>
-  <span class="soc"><a href="${cfg.youtube}"${ext(cfg.youtube)}>YouTube</a><a href="${cfg.facebook}"${ext(cfg.facebook)}>Facebook</a><a href="${cfg.tiktok}"${ext(cfg.tiktok)}>TikTok</a><a href="${cfg.zalo}"${ext(cfg.zalo)}>Zalo</a></span>
+  <span class="soc"><a href="${cfg.youtube}"${ext(cfg.youtube)}>YouTube</a><a href="${cfg.facebookPage}"${ext(cfg.facebookPage)}>Fanpage</a><a href="${cfg.facebook}"${ext(cfg.facebook)}>Facebook</a><a href="${cfg.tiktok}"${ext(cfg.tiktok)}>TikTok</a><a href="${cfg.zalo}"${ext(cfg.zalo)}>Zalo</a></span>
 </div></div>
 <header class="site"><div class="wrap nav">
   <a href="/" class="logo">${esc(cfg.name)}<span>.</span><small>${esc(cfg.brand)}</small></a>
@@ -106,7 +106,7 @@ ${body}
     <div><a href="/" class="logo">${esc(cfg.name)}<span>.</span></a><p style="margin-top:12px">${esc(cfg.tagline)}. Chia sẻ phân tích kỹ thuật, phân tích cơ bản và kinh nghiệm quản trị danh mục cho nhà đầu tư cá nhân.</p></div>
     <div><h5>Kiến thức</h5>${cfg.categories.map(c => `<a href="/kien-thuc/${c.id}/">${esc(c.name)}</a>`).join("")}</div>
     <div><h5>Dịch vụ</h5><a href="${openAcc}"${ext(openAcc)}>Mở tài khoản</a><a href="/#lien-he">Review danh mục</a><a href="/#ctv">Cộng tác viên</a><a href="/#diem-tin-sang">Điểm Tin Sáng</a><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ phân tích kỹ thuật</a></div>
-    <div><h5>Kết nối</h5><a href="tel:${cfg.phone.replace(/\s/g, "")}">${esc(cfg.phone)}</a><a href="tel:${cfg.phone2.replace(/\s/g, "")}">${esc(cfg.phone2)}</a><a href="${cfg.zalo}"${ext(cfg.zalo)}>Zalo</a><a href="${cfg.youtube}"${ext(cfg.youtube)}>YouTube</a><a href="${cfg.facebook}"${ext(cfg.facebook)}>Facebook</a><a href="${cfg.tiktok}"${ext(cfg.tiktok)}>TikTok</a></div>
+    <div><h5>Kết nối</h5><a href="tel:${cfg.phone.replace(/\s/g, "")}">${esc(cfg.phone)}</a><a href="tel:${cfg.phone2.replace(/\s/g, "")}">${esc(cfg.phone2)}</a><a href="${cfg.zalo}"${ext(cfg.zalo)}>Zalo</a><a href="${cfg.youtube}"${ext(cfg.youtube)}>YouTube</a><a href="${cfg.facebookPage}"${ext(cfg.facebookPage)}>Fanpage</a><a href="${cfg.facebook}"${ext(cfg.facebook)}>Facebook</a><a href="${cfg.tiktok}"${ext(cfg.tiktok)}>TikTok</a></div>
   </div>
   <div class="disc">Nội dung trên website mang tính chia sẻ kiến thức, không phải khuyến nghị hay lời mời mua bán chứng khoán. Đầu tư chứng khoán có rủi ro, nhà đầu tư tự chịu trách nhiệm với quyết định của mình. &copy; ${new Date().getFullYear()} ${esc(cfg.name)} - ${esc(cfg.brand)}.</div>
 </div></footer>
@@ -186,7 +186,7 @@ const home = `
     <span class="eyebrow">Mở tài khoản</span>
     <h2>Mở tài khoản online trong 5 phút, có người đồng hành 1-1</h2>
     <p>Hướng dẫn cài đặt, đặt lệnh đầu tiên và nhận bản tin thị trường mỗi sáng qua Zalo.</p>
-    <div class="cta"><a href="${openAcc}"${ext(openAcc)} class="btn">Mở tài khoản ngay</a></div>
+    <div class="cta mtk"><a href="${openAcc}"${ext(openAcc)} class="btn">Mở tài khoản ngay</a><a class="mtk-qr" href="${openAcc}"${ext(openAcc)}><img src="/mtk-qr.png" alt="QR mở tài khoản" width="96" height="96"><span>Quét để mở<br>tài khoản</span></a></div>
   </div>
 </div></div>
 <div class="strip"><div class="wrap">
@@ -221,13 +221,16 @@ ${cfg.categories.map((c, i) => catBlock(c.id, i) + (c.id === "phan-tich-co-ban" 
 <section id="lien-he"><div class="wrap">
   <div class="sec-title"><div><span class="eyebrow">Liên hệ</span><h2>Gửi danh mục, nhận nhận xét trong 24 giờ</h2><p>Chụp màn hình danh mục hiện tại gửi qua Zalo. Tôi sẽ phản hồi điểm mạnh, điểm yếu và hướng điều chỉnh.</p></div></div>
   <div class="contact-wrap">
-    <a class="qr" href="${cfg.zalo}"${ext(cfg.zalo)}><img src="/zalo-qr.jpg" alt="Mã QR Zalo ${esc(cfg.name)}" width="200" height="200"><span>Quét mã để kết bạn Zalo</span></a>
+    <a class="qr" href="${cfg.zalo}"${ext(cfg.zalo)}><img src="/zalo-qr.jpg" alt="Mã QR Zalo ${esc(cfg.name)}" width="200" height="200"><span>Quét mã kết bạn Zalo</span></a>
+    <a class="qr" href="${openAcc}"${ext(openAcc)}><img src="/mtk-qr.png" alt="Mã QR mở tài khoản" width="200" height="200"><span>Quét mã mở tài khoản</span></a>
     <div class="contact-grid">
     <a class="ct" href="tel:${cfg.phone.replace(/\s/g, "")}"><small>Hotline / Zalo</small><div>${esc(cfg.phone)}</div></a>
     <a class="ct" href="tel:${cfg.phone2.replace(/\s/g, "")}"><small>Hotline 2</small><div>${esc(cfg.phone2)}</div></a>
+    <a class="ct hl" href="${openAcc}"${ext(openAcc)}><small>Mở tài khoản online</small><div>Mở ngay</div></a>
     <a class="ct" href="${cfg.zalo}"${ext(cfg.zalo)}><small>Zalo</small><div>Nhắn tin ngay</div></a>
+    <a class="ct" href="${cfg.facebookPage}"${ext(cfg.facebookPage)}><small>Fanpage</small><div>Quang W</div></a>
+    <a class="ct" href="${cfg.facebook}"${ext(cfg.facebook)}><small>Facebook cá nhân</small><div>${esc(cfg.facebookName)}</div></a>
     <a class="ct" href="${cfg.youtube}"${ext(cfg.youtube)}><small>YouTube</small><div>${esc(cfg.youtubeHandle)}</div></a>
-    <a class="ct" href="${cfg.facebook}"${ext(cfg.facebook)}><small>Facebook</small><div>${esc(cfg.facebookName)}</div></a>
     <a class="ct" href="${cfg.tiktok}"${ext(cfg.tiktok)}><small>TikTok</small><div>${esc(cfg.tiktokHandle)}</div></a>
     </div>
   </div>
