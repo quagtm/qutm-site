@@ -205,7 +205,7 @@ ${cfg.categories.map((c, i) => catBlock(c.id, i)).join("")}
     <a class="ct" href="${cfg.tiktok}"${ext(cfg.tiktok)}><small>TikTok</small><div>${esc(cfg.name)}</div></a>
   </div>
 </div></section>`;
-write("index.html", layout({ title: `${cfg.name} | ${cfg.tagline} - ${cfg.brand}`, desc: "Học phân tích kỹ thuật, phân tích cơ bản và quản trị vốn thực chiến cho nhà đầu tư Việt Nam. Review danh mục 1-1 miễn phí.", body: home }));
+write("index.html", layout({ title: `${cfg.tagline} - Kiến thức PTKT, PTCB thực chiến`, desc: "Học phân tích kỹ thuật, phân tích cơ bản và quản trị vốn thực chiến cho nhà đầu tư Việt Nam. Review danh mục 1-1 miễn phí.", body: home }));
 
 /* ---------- listing pages ---------- */
 function listing(id) {
