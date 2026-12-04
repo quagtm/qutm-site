@@ -1,0 +1,45 @@
+{
+  "name": "Qutm",
+  "brand": "What if Investment",
+  "tagline": "Kiến thức chứng khoán thực chiến",
+  "role": "Chuyên viên môi giới chứng khoán",
+  "company": "",
+  "url": "https://qutm.vercel.app",
+  "phone": "0900 000 000",
+  "zalo": "https://zalo.me/",
+  "zaloGroup": "",
+  "facebook": "https://www.facebook.com/",
+  "tiktok": "https://www.tiktok.com/",
+  "youtube": "https://www.youtube.com/",
+  "openAccountUrl": "",
+  "categories": [
+    {
+      "id": "phan-tich-ky-thuat",
+      "name": "Phân tích kỹ thuật",
+      "short": "PTKT",
+      "desc": "Đọc biểu đồ, xu hướng, chỉ báo và điểm mua bán.",
+      "color": "#B87333"
+    },
+    {
+      "id": "phan-tich-co-ban",
+      "name": "Phân tích cơ bản",
+      "short": "PTCB",
+      "desc": "Đọc báo cáo tài chính, định giá và chọn doanh nghiệp tốt.",
+      "color": "#6B5A4D"
+    },
+    {
+      "id": "nhap-mon",
+      "name": "Nhập môn",
+      "short": "Nhập môn",
+      "desc": "Những điều cần biết trước khi đặt lệnh đầu tiên.",
+      "color": "#9a7b5f"
+    },
+    {
+      "id": "quan-tri-von",
+      "name": "Quản trị vốn & tâm lý",
+      "short": "Quản trị vốn",
+      "desc": "Giữ tiền trước, kiếm tiền sau.",
+      "color": "#4a4541"
+    }
+  ]
+}

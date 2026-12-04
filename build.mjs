@@ -1,0 +1,262 @@
+// Build tĩnh: content/*.md -> public/
+// Chạy: node build.mjs
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+import { marked } from "marked";
+
+const ROOT = path.dirname(new URL(import.meta.url).pathname);
+const OUT = path.join(ROOT, "public");
+const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
+const CATS = Object.fromEntries(cfg.categories.map(c => [c.id, c]));
+
+/* ---------- helpers ---------- */
+const slugify = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const fmtDate = d => { const x = new Date(d); return `${String(x.getDate()).padStart(2, "0")}/${String(x.getMonth() + 1).padStart(2, "0")}/${x.getFullYear()}`; };
+const write = (rel, html) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
+const contactUrl = cfg.zalo || "#lien-he";
+const openAcc = cfg.openAccountUrl || contactUrl;
+const ext = u => /^https?:/.test(u) ? ` target="_blank" rel="noopener"` : "";
+
+function rng(seed) { let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
+
+/* ---------- cover art (SVG sinh tự động theo chuyên mục) ---------- */
+function cover(cat, seed, label = true, date = null) {
+  const c = CATS[cat]; const r = rng(seed); const W = 640, H = 340; let g = "";
+  const id = "g" + slugify(seed).slice(0, 20);
+  if (cat === "phan-tich-ky-thuat") {
+    let y = 200;
+    for (let i = 0; i < 18; i++) {
+      const x = 60 + i * 30, o = y, cl = y + (r() - 0.56) * 46, hi = Math.min(o, cl) - r() * 22 - 4, lo = Math.max(o, cl) + r() * 22 + 4;
+      const up = cl < o;
+      g += `<line x1="${x}" x2="${x}" y1="${hi}" y2="${lo}" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>`;
+      g += `<rect x="${x - 8}" y="${Math.min(o, cl)}" width="16" height="${Math.max(3, Math.abs(cl - o))}" rx="2" fill="${up ? "#fff" : "rgba(255,255,255,.35)"}"/>`;
+      y = Math.max(80, Math.min(270, cl));
+    }
+  } else if (cat === "phan-tich-co-ban") {
+    for (let i = 0; i < 8; i++) {
+      const h = 50 + i * 22 + r() * 30, x = 80 + i * 62;
+      g += `<rect x="${x}" y="${290 - h}" width="38" height="${h}" rx="5" fill="#fff" fill-opacity="${0.35 + i * 0.08}"/>`;
+    }
+    g += `<polyline points="${Array.from({ length: 8 }, (_, i) => `${99 + i * 62},${270 - 50 - i * 24 - r() * 20}`).join(" ")}" fill="none" stroke="#fff" stroke-width="3"/>`;
+  } else if (cat === "nhap-mon") {
+    for (let i = 0; i < 5; i++) g += `<rect x="${110 + i * 90}" y="${250 - i * 38}" width="90" height="${40 + i * 38}" fill="#fff" fill-opacity="${0.18 + i * 0.12}"/>`;
+    g += `<circle cx="${110 + 4 * 90 + 45}" cy="${250 - 4 * 38 - 26}" r="14" fill="#fff"/>`;
+  } else {
+    const a = 0.25 + r() * 0.4; const ang = a * 2 * Math.PI; const cx = 320, cy = 175, R = 105;
+    const x = cx + R * Math.sin(ang), y = cy - R * Math.cos(ang);
+    g += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" fill-opacity=".25"/>`;
+    g += `<path d="M${cx},${cy} L${cx},${cy - R} A${R},${R} 0 ${a > 0.5 ? 1 : 0} 1 ${x},${y} Z" fill="#fff" fill-opacity=".85"/>`;
+    g += `<circle cx="${cx}" cy="${cy}" r="48" fill="${c.color}"/>`;
+  }
+  return `<span class="cover"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.color}"/><stop offset="1" stop-color="#2C2A28"/></linearGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#${id})"/>
+<g opacity=".12">${Array.from({ length: 6 }, (_, i) => `<line x1="0" x2="${W}" y1="${50 + i * 50}" y2="${50 + i * 50}" stroke="#fff"/>`).join("")}</g>${g}</svg>
+${label ? `<span class="lbl">${esc(c.short)}</span>` : ""}${date ? `<span class="date-badge">${fmtDate(date)}</span>` : ""}</span>`;
+}
+
+/* ---------- layout ---------- */
+function layout({ title, desc, body, active = "", canonical = "/" }) {
+  const drop = id => {
+    const posts = articles.filter(a => a.category === id).slice(0, 7);
+    return `<div class="drop">${posts.map(p => `<a href="/bai-viet/${p.slug}/">${esc(p.title)}</a>`).join("")}<a class="all" href="/kien-thuc/${id}/">Xem tất cả</a></div>`;
+  };
+  return `<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${cfg.url}${canonical}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<div class="topbar"><div class="wrap">
+  <span>${esc(cfg.role)}${cfg.company ? " - " + esc(cfg.company) : ""} · Hotline/Zalo: <a href="tel:${cfg.phone.replace(/\s/g, "")}">${esc(cfg.phone)}</a></span>
+  <span class="soc"><a href="${cfg.youtube}"${ext(cfg.youtube)}>YouTube</a><a href="${cfg.facebook}"${ext(cfg.facebook)}>Facebook</a><a href="${cfg.tiktok}"${ext(cfg.tiktok)}>TikTok</a><a href="${cfg.zalo}"${ext(cfg.zalo)}>Zalo</a></span>
+</div></div>
+<header class="site"><div class="wrap nav">
+  <a href="/" class="logo">${esc(cfg.name)}<span>.</span><small>${esc(cfg.brand)}</small></a>
+  <ul class="menu">
+    <li><a href="${openAcc}"${ext(openAcc)}>Mở tài khoản</a></li>
+    ${cfg.categories.map(c => `<li><a href="/kien-thuc/${c.id}/" class="${active === c.id ? "active" : ""}">${c.id === "quan-tri-von" ? "Quản trị vốn" : esc(c.name)}</a>${drop(c.id)}</li>`).join("")}
+    <li><a href="/#diem-tin-sang">Điểm Tin Sáng</a></li>
+    <li><a href="/#ctv">CTV</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="search-btn" data-search>Tìm bài</button>
+    <a href="/#lien-he" class="btn btn-primary btn-sm">Liên hệ</a>
+    <button class="burger" data-burger>Menu</button>
+  </div>
+</div>
+<nav class="mnav" data-mnav>
+  <a href="/kien-thuc/">Tất cả kiến thức</a>
+  ${cfg.categories.map(c => `<a href="/kien-thuc/${c.id}/">${esc(c.name)}</a>`).join("")}
+  <a href="/#diem-tin-sang">Điểm Tin Sáng</a><a href="/#ctv">Cộng tác viên</a><a href="/#lien-he">Liên hệ</a><a href="${openAcc}"${ext(openAcc)}>Mở tài khoản</a>
+</nav></header>
+${body}
+<footer class="site"><div class="wrap">
+  <div class="fgrid">
+    <div><a href="/" class="logo">${esc(cfg.name)}<span>.</span></a><p style="margin-top:12px">${esc(cfg.tagline)}. Chia sẻ phân tích kỹ thuật, phân tích cơ bản và kinh nghiệm quản trị danh mục cho nhà đầu tư cá nhân.</p></div>
+    <div><h5>Kiến thức</h5>${cfg.categories.map(c => `<a href="/kien-thuc/${c.id}/">${esc(c.name)}</a>`).join("")}</div>
+    <div><h5>Dịch vụ</h5><a href="${openAcc}"${ext(openAcc)}>Mở tài khoản</a><a href="/#lien-he">Review danh mục</a><a href="/#ctv">Cộng tác viên</a><a href="/#diem-tin-sang">Điểm Tin Sáng</a></div>
+    <div><h5>Kết nối</h5><a href="tel:${cfg.phone.replace(/\s/g, "")}">${esc(cfg.phone)}</a><a href="${cfg.zalo}"${ext(cfg.zalo)}>Zalo</a><a href="${cfg.youtube}"${ext(cfg.youtube)}>YouTube</a><a href="${cfg.facebook}"${ext(cfg.facebook)}>Facebook</a><a href="${cfg.tiktok}"${ext(cfg.tiktok)}>TikTok</a></div>
+  </div>
+  <div class="disc">Nội dung trên website mang tính chia sẻ kiến thức, không phải khuyến nghị hay lời mời mua bán chứng khoán. Đầu tư chứng khoán có rủi ro, nhà đầu tư tự chịu trách nhiệm với quyết định của mình. &copy; ${new Date().getFullYear()} ${esc(cfg.name)} - ${esc(cfg.brand)}.</div>
+</div></footer>
+<div class="sov" data-sov><div class="box"><input placeholder="Tìm bài: RSI, P/E, Fibonacci..." data-sq><div class="res" data-sres></div></div></div>
+<script src="/app.js" defer></script>
+</body></html>`;
+}
+
+const card = a => `<a class="card" href="/bai-viet/${a.slug}/" data-cat="${a.category}" data-text="${esc((a.title + " " + a.excerpt).toLowerCase())}">
+${cover(a.category, a.slug, true, a.date)}
+<div class="body"><div class="meta"><span class="cat" style="color:${CATS[a.category].color}">${esc(CATS[a.category].name)}</span><span>${a.minutes} phút đọc</span></div>
+<h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p></div></a>`;
+
+/* ---------- load content ---------- */
+const articles = fs.readdirSync(path.join(ROOT, "content")).filter(f => f.endsWith(".md")).map(f => {
+  const { data, content } = matter(fs.readFileSync(path.join(ROOT, "content", f), "utf8"));
+  if (!CATS[data.category]) throw new Error(`${f}: category không hợp lệ (${data.category})`);
+  const toc = [];
+  const renderer = new marked.Renderer();
+  renderer.heading = (text, level) => {
+    const id = slugify(text.replace(/<[^>]+>/g, ""));
+    if (level === 2) toc.push({ id, text: text.replace(/<[^>]+>/g, "") });
+    return `<h${level} id="${id}">${text}</h${level}>`;
+  };
+  renderer.table = (header, body) => `<div style="overflow-x:auto"><table><thead>${header}</thead><tbody>${body}</tbody></table></div>`;
+  const html = marked.parse(content, { renderer });
+  const words = content.split(/\s+/).length;
+  return { ...data, slug: data.slug || f.replace(/\.md$/, ""), html, toc, minutes: Math.max(3, Math.round(words / 220)), order: data.order ?? 99, date: data.date ? new Date(data.date) : new Date() };
+}).sort((a, b) => b.date - a.date || a.order - b.order);
+const byCat = id => articles.filter(a => a.category === id).sort((a, b) => a.order - b.order);
+
+/* ---------- reset out ---------- */
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+for (const f of fs.readdirSync(path.join(ROOT, "static"))) fs.copyFileSync(path.join(ROOT, "static", f), path.join(OUT, f));
+
+/* ---------- home ---------- */
+function catBlock(id, i) {
+  const c = CATS[id]; const list = byCat(id); if (!list.length) return "";
+  const [f, ...rest] = list;
+  return `<section class="${i % 2 ? "" : "bg-soft"}"><div class="wrap">
+  <div class="sec-title"><div><span class="eyebrow" style="color:${c.color}">${esc(c.short)}</span><h2>${esc(c.name)}</h2><p>${esc(c.desc)}</p></div><a class="more" href="/kien-thuc/${id}/">Xem tất cả ${list.length} bài</a></div>
+  <div class="block ${i % 2 ? "rev" : ""}">
+    <a class="feat" href="/bai-viet/${f.slug}/">${cover(id, f.slug)}<div class="body"><span class="eyebrow" style="color:${c.color}">Bài nổi bật</span><h3>${esc(f.title)}</h3><p>${esc(f.excerpt)}</p></div></a>
+    <div class="list">${rest.slice(0, 5).map((a, k) => `<a href="/bai-viet/${a.slug}/"><span class="n" style="background:${c.color}">${String(k + 2).padStart(2, "0")}</span><div><b>${esc(a.title)}</b><span>${a.minutes} phút đọc · ${esc(a.level || "Cơ bản")}</span></div></a>`).join("")}</div>
+  </div></div></section>`;
+}
+
+const candleArt = `<svg class="art" width="260" height="150" viewBox="0 0 260 150" aria-hidden="true">${(() => { const r = rng("hero"); let y = 100, s = ""; for (let i = 0; i < 12; i++) { const x = 12 + i * 21, o = y, cl = y - 4 - (r() - 0.35) * 22; const up = cl < o; s += `<line x1="${x}" x2="${x}" y1="${Math.min(o, cl) - 8}" y2="${Math.max(o, cl) + 8}" stroke="${up ? "#B87333" : "#b5a596"}" stroke-width="1.5"/><rect x="${x - 6}" y="${Math.min(o, cl)}" width="12" height="${Math.max(3, Math.abs(cl - o))}" rx="2" fill="${up ? "#B87333" : "#b5a596"}"/>`; y = Math.max(20, cl); } return s; })()}</svg>`;
+
+const home = `
+<div class="banners"><div class="wrap banner-grid">
+  <div class="banner main">${candleArt}
+    <span class="eyebrow">${esc(cfg.brand)}</span>
+    <h1>Học đầu tư <em>thực chiến</em>,<br>từ biểu đồ đến báo cáo tài chính.</h1>
+    <p>Kiến thức phân tích kỹ thuật và phân tích cơ bản viết cho nhà đầu tư Việt Nam, kèm review danh mục 1-1 miễn phí.</p>
+    <div class="cta"><a href="/kien-thuc/" class="btn btn-primary">Bắt đầu học</a><a href="#lien-he" class="btn btn-ghost">Review danh mục miễn phí</a></div>
+  </div>
+  <div class="banner side">
+    <span class="eyebrow">Mở tài khoản</span>
+    <h2>Mở tài khoản online trong 5 phút, có người đồng hành 1-1</h2>
+    <p>Hướng dẫn cài đặt, đặt lệnh đầu tiên và nhận bản tin thị trường mỗi sáng qua Zalo.</p>
+    <div class="cta"><a href="${openAcc}"${ext(openAcc)} class="btn">Mở tài khoản ngay</a></div>
+  </div>
+</div></div>
+<div class="strip"><div class="wrap">
+  ${cfg.categories.map(c => `<a href="/kien-thuc/${c.id}/"><b>${esc(c.name)}</b><span>${byCat(c.id).length} bài · ${esc(c.desc.split(",")[0].replace(/\.$/, ""))}</span></a>`).join("")}
+</div></div>
+${cfg.categories.map((c, i) => catBlock(c.id, i)).join("")}
+<section class="bg-soft"><div class="wrap">
+  <div class="sec-title"><div><span class="eyebrow">Mới cập nhật</span><h2>Bài viết mới nhất</h2></div><a class="more" href="/kien-thuc/">Tất cả bài viết</a></div>
+  <div class="cards">${articles.slice(0, 6).map(card).join("")}</div>
+</div></section>
+<section id="diem-tin-sang" class="yt"><div class="wrap yt-grid">
+  <div>
+    <div class="sec-title" style="margin-bottom:10px"><div><span class="eyebrow">${esc(cfg.brand)} trên YouTube</span><h2>Điểm Tin Sáng - thị trường gói gọn trước giờ mở cửa</h2><p>Mỗi sáng một video ngắn: diễn biến thế giới, tin trong nước và góc nhìn cho phiên hôm nay.</p></div></div>
+    <ul><li><b>CN</b>Tổng kết danh mục tuần và chiến lược tuần tới</li><li><b>T2</b>Sửa những quan niệm sai về đầu tư</li><li><b>T4</b>Review danh mục giữa tuần</li><li><b>T5</b>Cho tôi hỏi thật - nhìn lại thói quen đầu tư</li></ul>
+    <a href="${cfg.youtube}"${ext(cfg.youtube)} class="btn btn-primary">Xem kênh YouTube</a>
+  </div>
+  <a class="yt-box" href="${cfg.youtube}"${ext(cfg.youtube)}><span class="tag">MỖI SÁNG</span><div><h3>Điểm Tin Sáng</h3><small>${esc(cfg.brand)}</small></div></a>
+</div></section>
+<section id="ctv" class="bg-soft"><div class="wrap">
+  <div class="sec-title"><div><span class="eyebrow">Chương trình cộng tác viên</span><h2>Giới thiệu khách hàng, nhận hoa hồng hằng tháng</h2><p>Phù hợp với người có sẵn mạng lưới: nhân viên ngân hàng, bảo hiểm, bất động sản, người làm nội dung tài chính.</p></div></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Đăng ký</h3><p>Nhắn Zalo để nhận mã giới thiệu và bộ tài liệu hướng dẫn.</p></div>
+    <div class="step"><div class="n">2</div><h3>Giới thiệu</h3><p>Khách mở tài khoản qua mã của bạn, tôi trực tiếp chăm sóc và tư vấn.</p></div>
+    <div class="step"><div class="n">3</div><h3>Nhận hoa hồng</h3><p>Chia sẻ tỷ lệ cao trên phí giao dịch và lãi margin, chi trả định kỳ hằng tháng.</p></div>
+  </div>
+  <div class="cta-bar"><div><h3>Muốn biết chính sách chi tiết?</h3><p>Nhắn Zalo để nhận bảng tỷ lệ chia sẻ hoa hồng.</p></div><a href="${contactUrl}"${ext(contactUrl)} class="btn btn-primary">Đăng ký làm CTV</a></div>
+</div></section>
+<section id="lien-he"><div class="wrap">
+  <div class="sec-title"><div><span class="eyebrow">Liên hệ</span><h2>Gửi danh mục, nhận nhận xét trong 24 giờ</h2><p>Chụp màn hình danh mục hiện tại gửi qua Zalo. Tôi sẽ phản hồi điểm mạnh, điểm yếu và hướng điều chỉnh.</p></div></div>
+  <div class="contact-grid">
+    <a class="ct" href="${cfg.zalo}"${ext(cfg.zalo)}><small>Zalo</small><div>${esc(cfg.phone)}</div></a>
+    <a class="ct" href="tel:${cfg.phone.replace(/\s/g, "")}"><small>Điện thoại</small><div>${esc(cfg.phone)}</div></a>
+    <a class="ct" href="${cfg.facebook}"${ext(cfg.facebook)}><small>Facebook</small><div>${esc(cfg.name)}</div></a>
+    <a class="ct" href="${cfg.tiktok}"${ext(cfg.tiktok)}><small>TikTok</small><div>${esc(cfg.name)}</div></a>
+  </div>
+</div></section>`;
+write("index.html", layout({ title: `${cfg.name} | ${cfg.tagline} - ${cfg.brand}`, desc: "Học phân tích kỹ thuật, phân tích cơ bản và quản trị vốn thực chiến cho nhà đầu tư Việt Nam. Review danh mục 1-1 miễn phí.", body: home }));
+
+/* ---------- listing pages ---------- */
+function listing(id) {
+  const c = id ? CATS[id] : null;
+  const list = id ? byCat(id) : articles;
+  const body = `<div class="phead"><div class="wrap">
+  <div class="crumbs"><a href="/">Trang chủ</a><span>/</span>${c ? `<a href="/kien-thuc/">Kiến thức</a><span>/</span>${esc(c.name)}` : "Kiến thức"}</div>
+  <h1>${c ? esc(c.name) : "Thư viện kiến thức"}</h1><p>${c ? esc(c.desc) : "Toàn bộ bài viết về phân tích kỹ thuật, phân tích cơ bản, nhập môn và quản trị vốn."}</p></div></div>
+<section><div class="wrap">
+  <div class="filters" data-filters>
+    ${c ? "" : `<button class="chip on" data-chip="">Tất cả</button>${cfg.categories.map(x => `<button class="chip" data-chip="${x.id}">${esc(x.name)}</button>`).join("")}`}
+    <input class="search" placeholder="Lọc theo từ khóa..." data-filter>
+  </div>
+  <div class="cards" data-cards>${list.map(card).join("")}</div>
+  <p class="empty" data-empty>Không có bài phù hợp.</p>
+</div></section>`;
+  write(id ? `kien-thuc/${id}/index.html` : "kien-thuc/index.html", layout({ title: `${c ? c.name : "Kiến thức chứng khoán"} | ${cfg.name}`, desc: c ? c.desc : "Thư viện kiến thức chứng khoán thực chiến.", body, active: id || "", canonical: id ? `/kien-thuc/${id}/` : "/kien-thuc/" }));
+}
+listing(null); cfg.categories.forEach(c => listing(c.id));
+
+/* ---------- articles ---------- */
+for (const a of articles) {
+  const c = CATS[a.category];
+  const sameCat = byCat(a.category);
+  const idx = sameCat.findIndex(x => x.slug === a.slug);
+  const related = sameCat.filter(x => x.slug !== a.slug).slice(0, 3);
+  const next = sameCat[idx + 1];
+  const body = `<div class="phead"><div class="wrap">
+  <div class="crumbs"><a href="/">Trang chủ</a><span>/</span><a href="/kien-thuc/${c.id}/">${esc(c.name)}</a></div>
+  <span class="pill" style="background:${c.color}">${esc(c.name)}</span>
+  <h1 style="margin-top:12px">${esc(a.title)}</h1><p>${esc(a.excerpt)}</p>
+  <div class="ameta"><span>Tác giả: <b>${esc(cfg.name)}</b></span><span>Cập nhật: <b>${fmtDate(a.date)}</b></span><span><b>${a.minutes}</b> phút đọc</span><span>Cấp độ: <b>${esc(a.level || "Cơ bản")}</b></span></div>
+</div></div>
+<div class="wrap art-wrap">
+  <article class="prose">${a.html}
+    <div class="end-cta"><div><h4>${next ? "Bài tiếp theo: " + esc(next.title) : "Muốn áp dụng vào danh mục của bạn?"}</h4><p>${next ? esc(next.excerpt) : "Gửi danh mục qua Zalo, tôi review miễn phí trong 24 giờ."}</p></div>
+    <a class="btn ${next ? "btn-outline" : "btn-primary"}" href="${next ? `/bai-viet/${next.slug}/` : contactUrl}"${next ? "" : ext(contactUrl)}>${next ? "Đọc tiếp" : "Nhắn Zalo"}</a></div>
+    <p class="note">Bài viết mang tính chia sẻ kiến thức, không phải khuyến nghị mua bán. Các ví dụ minh họa có thể đã được đơn giản hóa.</p>
+  </article>
+  <aside><div class="side-box">
+    ${a.toc.length ? `<nav class="toc"><h4>Nội dung bài</h4>${a.toc.map(t => `<a href="#${t.id}">${esc(t.text)}</a>`).join("")}</nav>` : ""}
+    <div class="side-cta"><h4>Review danh mục miễn phí</h4><p>Gửi ảnh chụp danh mục, nhận nhận xét điểm mạnh, điểm yếu và hướng tái cơ cấu.</p><a class="btn btn-primary btn-sm" href="${contactUrl}"${ext(contactUrl)}>Nhắn Zalo ngay</a></div>
+  </div></aside>
+</div>
+${related.length ? `<section class="bg-soft"><div class="wrap"><div class="sec-title"><div><span class="eyebrow">Cùng chuyên mục</span><h2>Đọc thêm</h2></div><a class="more" href="/kien-thuc/${c.id}/">Xem tất cả</a></div><div class="cards">${related.map(card).join("")}</div></div></section>` : ""}`;
+  write(`bai-viet/${a.slug}/index.html`, layout({ title: `${a.title} | ${cfg.name}`, desc: a.excerpt, body, active: a.category, canonical: `/bai-viet/${a.slug}/` }));
+}
+
+/* ---------- 404, search index, sitemap ---------- */
+write("404.html", layout({ title: "Không tìm thấy trang", desc: "", body: `<div class="phead"><div class="wrap"><h1>Không tìm thấy trang</h1><p>Trang bạn tìm không tồn tại hoặc đã đổi địa chỉ.</p><p style="margin-top:20px"><a class="btn btn-primary" href="/kien-thuc/">Về thư viện kiến thức</a></p></div></div><section></section>` }));
+write("search.json", JSON.stringify(articles.map(a => ({ t: a.title, e: a.excerpt, s: a.slug, c: CATS[a.category].name, k: (a.keywords || []).join(" ") }))));
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["/", "/kien-thuc/", ...cfg.categories.map(c => `/kien-thuc/${c.id}/`), ...articles.map(a => `/bai-viet/${a.slug}/`)].map(u => `<url><loc>${cfg.url}${u}</loc></url>`).join("")}</urlset>`);
+write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${cfg.url}/sitemap.xml\n`);
+console.log(`Built ${articles.length} articles -> public/`);
