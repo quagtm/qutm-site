@@ -62,7 +62,7 @@ ${label ? `<span class="lbl">${esc(c.short)}</span>` : ""}${date ? `<span class=
 function layout({ title, desc, body, active = "", canonical = "/" }) {
   const drop = id => {
     const posts = articles.filter(a => a.category === id).slice(0, 7);
-    return `<div class="drop">${posts.map(p => `<a href="/bai-viet/${p.slug}/">${esc(p.title)}</a>`).join("")}<a class="all" href="/kien-thuc/${id}/">Xem tất cả</a></div>`;
+    return `<div class="drop">${posts.map(p => `<a href="/bai-viet/${p.slug}/">${esc(p.title)}</a>`).join("")}${id === "phan-tich-co-ban" ? `<a href="/kien-thuc/phan-tich-co-ban/#video-phan-tich">Video phân tích cổ phiếu</a>` : ""}<a class="all" href="/kien-thuc/${id}/">Xem tất cả</a></div>`;
   };
   return `<!DOCTYPE html>
 <html lang="vi"><head>
@@ -77,7 +77,7 @@ function layout({ title, desc, body, active = "", canonical = "/" }) {
 <link rel="stylesheet" href="/style.css">
 </head><body>
 <div class="topbar"><div class="wrap">
-  <span>${esc(cfg.role)}${cfg.company ? " - " + esc(cfg.company) : ""} · Hotline/Zalo: <a href="tel:${cfg.phone.replace(/\s/g, "")}">${esc(cfg.phone)}</a></span>
+  <span>${esc(cfg.role)}${cfg.company ? " - " + esc(cfg.company) : ""} · Hotline/Zalo: <a href="tel:${cfg.phone.replace(/\s/g, "")}">${esc(cfg.phone)}</a> - <a href="tel:${cfg.phone2.replace(/\s/g, "")}">${esc(cfg.phone2)}</a></span>
   <span class="soc"><a href="${cfg.youtube}"${ext(cfg.youtube)}>YouTube</a><a href="${cfg.facebook}"${ext(cfg.facebook)}>Facebook</a><a href="${cfg.tiktok}"${ext(cfg.tiktok)}>TikTok</a><a href="${cfg.zalo}"${ext(cfg.zalo)}>Zalo</a></span>
 </div></div>
 <header class="site"><div class="wrap nav">
@@ -87,6 +87,7 @@ function layout({ title, desc, body, active = "", canonical = "/" }) {
     ${cfg.categories.map(c => `<li><a href="/kien-thuc/${c.id}/" class="${active === c.id ? "active" : ""}">${c.id === "quan-tri-von" ? "Quản trị vốn" : esc(c.name)}</a>${drop(c.id)}</li>`).join("")}
     <li><a href="/#diem-tin-sang">Điểm Tin Sáng</a></li>
     <li><a href="/#ctv">CTV</a></li>
+    <li><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ PTKT</a></li>
   </ul>
   <div class="nav-right">
     <button class="search-btn" data-search>Tìm bài</button>
@@ -97,15 +98,15 @@ function layout({ title, desc, body, active = "", canonical = "/" }) {
 <nav class="mnav" data-mnav>
   <a href="/kien-thuc/">Tất cả kiến thức</a>
   ${cfg.categories.map(c => `<a href="/kien-thuc/${c.id}/">${esc(c.name)}</a>`).join("")}
-  <a href="/#diem-tin-sang">Điểm Tin Sáng</a><a href="/#ctv">Cộng tác viên</a><a href="/#lien-he">Liên hệ</a><a href="${openAcc}"${ext(openAcc)}>Mở tài khoản</a>
+  <a href="/#diem-tin-sang">Điểm Tin Sáng</a><a href="/#ctv">Cộng tác viên</a><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ PTKT</a><a href="/#lien-he">Liên hệ</a><a href="${openAcc}"${ext(openAcc)}>Mở tài khoản</a>
 </nav></header>
 ${body}
 <footer class="site"><div class="wrap">
   <div class="fgrid">
     <div><a href="/" class="logo">${esc(cfg.name)}<span>.</span></a><p style="margin-top:12px">${esc(cfg.tagline)}. Chia sẻ phân tích kỹ thuật, phân tích cơ bản và kinh nghiệm quản trị danh mục cho nhà đầu tư cá nhân.</p></div>
     <div><h5>Kiến thức</h5>${cfg.categories.map(c => `<a href="/kien-thuc/${c.id}/">${esc(c.name)}</a>`).join("")}</div>
-    <div><h5>Dịch vụ</h5><a href="${openAcc}"${ext(openAcc)}>Mở tài khoản</a><a href="/#lien-he">Review danh mục</a><a href="/#ctv">Cộng tác viên</a><a href="/#diem-tin-sang">Điểm Tin Sáng</a></div>
-    <div><h5>Kết nối</h5><a href="tel:${cfg.phone.replace(/\s/g, "")}">${esc(cfg.phone)}</a><a href="${cfg.zalo}"${ext(cfg.zalo)}>Zalo</a><a href="${cfg.youtube}"${ext(cfg.youtube)}>YouTube</a><a href="${cfg.facebook}"${ext(cfg.facebook)}>Facebook</a><a href="${cfg.tiktok}"${ext(cfg.tiktok)}>TikTok</a></div>
+    <div><h5>Dịch vụ</h5><a href="${openAcc}"${ext(openAcc)}>Mở tài khoản</a><a href="/#lien-he">Review danh mục</a><a href="/#ctv">Cộng tác viên</a><a href="/#diem-tin-sang">Điểm Tin Sáng</a><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ phân tích kỹ thuật</a></div>
+    <div><h5>Kết nối</h5><a href="tel:${cfg.phone.replace(/\s/g, "")}">${esc(cfg.phone)}</a><a href="tel:${cfg.phone2.replace(/\s/g, "")}">${esc(cfg.phone2)}</a><a href="${cfg.zalo}"${ext(cfg.zalo)}>Zalo</a><a href="${cfg.youtube}"${ext(cfg.youtube)}>YouTube</a><a href="${cfg.facebook}"${ext(cfg.facebook)}>Facebook</a><a href="${cfg.tiktok}"${ext(cfg.tiktok)}>TikTok</a></div>
   </div>
   <div class="disc">Nội dung trên website mang tính chia sẻ kiến thức, không phải khuyến nghị hay lời mời mua bán chứng khoán. Đầu tư chứng khoán có rủi ro, nhà đầu tư tự chịu trách nhiệm với quyết định của mình. &copy; ${new Date().getFullYear()} ${esc(cfg.name)} - ${esc(cfg.brand)}.</div>
 </div></footer>
@@ -142,6 +143,23 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, "static"))) fs.copyFileSync(path.join(ROOT, "static", f), path.join(OUT, f));
 
+
+/* ---------- video phân tích cổ phiếu (YouTube) ---------- */
+// Cách 1: điền cfg.stockVideos = [{ "id": "<videoId>", "ticker": "FPT", "title": "..." }]
+// Cách 2: điền cfg.stockVideoPlaylist = "<playlistId>" (playlist video phân tích cổ phiếu)
+// Mặc định: nhúng danh sách video mới nhất của kênh.
+function videoSection(compact = false) {
+  const vids = cfg.stockVideos || [];
+  const list = cfg.stockVideoPlaylist || ("UU" + (cfg.youtubeChannelId || "").slice(2));
+  const inner = vids.length
+    ? `<div class="vgrid">${vids.slice(0, compact ? 6 : 99).map(v => `<button class="vcard" data-yt="${esc(v.id)}"><span class="vthumb"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="${esc(v.title)}"><span class="play"></span>${v.ticker ? `<span class="tk">${esc(v.ticker)}</span>` : ""}</span><b>${esc(v.title)}</b></button>`).join("")}</div>`
+    : `<div class="vembed"><iframe loading="lazy" src="https://www.youtube.com/embed/videoseries?list=${esc(list)}" title="Video phân tích cổ phiếu" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+  return `<section class="vsec" id="video-phan-tich"><div class="wrap">
+  <div class="sec-title"><div><span class="eyebrow" style="color:${CATS["phan-tich-co-ban"].color}">PTCB trên YouTube</span><h2>Video phân tích cổ phiếu</h2><p>Phân tích doanh nghiệp, báo cáo tài chính và định giá từng mã cổ phiếu trên kênh ${esc(cfg.brand)}.</p></div><a class="more" href="${cfg.youtube}/videos"${ext(cfg.youtube)}>Xem tất cả trên YouTube</a></div>
+  ${inner}
+</div></section>`;
+}
+
 /* ---------- home ---------- */
 function catBlock(id, i) {
   const c = CATS[id]; const list = byCat(id); if (!list.length) return "";
@@ -174,11 +192,15 @@ const home = `
 <div class="strip"><div class="wrap">
   ${cfg.categories.map(c => `<a href="/kien-thuc/${c.id}/"><b>${esc(c.name)}</b><span>${byCat(c.id).length} bài · ${esc(c.desc.split(",")[0].replace(/\.$/, ""))}</span></a>`).join("")}
 </div></div>
-${cfg.categories.map((c, i) => catBlock(c.id, i)).join("")}
+${cfg.categories.map((c, i) => catBlock(c.id, i) + (c.id === "phan-tich-co-ban" ? videoSection(true) : "")).join("")}
 <section class="bg-soft"><div class="wrap">
   <div class="sec-title"><div><span class="eyebrow">Mới cập nhật</span><h2>Bài viết mới nhất</h2></div><a class="more" href="/kien-thuc/">Tất cả bài viết</a></div>
   <div class="cards">${articles.slice(0, 6).map(card).join("")}</div>
 </div></section>
+<section class="bg-soft"><div class="wrap"><div class="cta-bar" style="background:linear-gradient(135deg,#2C2A28,#6B5A4D)">
+  <div><span class="eyebrow">Công cụ miễn phí</span><h3 style="margin-top:6px">Công cụ phân tích kỹ thuật chứng khoán Việt Nam</h3><p>Tra cứu biểu đồ, chỉ báo và tín hiệu kỹ thuật cho cổ phiếu trên HOSE, HNX, UPCoM.</p></div>
+  <a href="${cfg.toolUrl}"${ext(cfg.toolUrl)} class="btn btn-primary">Mở công cụ PTKT</a>
+</div></div></section>
 <section id="diem-tin-sang" class="yt"><div class="wrap yt-grid">
   <div>
     <div class="sec-title" style="margin-bottom:10px"><div><span class="eyebrow">${esc(cfg.brand)} trên YouTube</span><h2>Điểm Tin Sáng - thị trường gói gọn trước giờ mở cửa</h2><p>Mỗi sáng một video ngắn: diễn biến thế giới, tin trong nước và góc nhìn cho phiên hôm nay.</p></div></div>
@@ -198,11 +220,16 @@ ${cfg.categories.map((c, i) => catBlock(c.id, i)).join("")}
 </div></section>
 <section id="lien-he"><div class="wrap">
   <div class="sec-title"><div><span class="eyebrow">Liên hệ</span><h2>Gửi danh mục, nhận nhận xét trong 24 giờ</h2><p>Chụp màn hình danh mục hiện tại gửi qua Zalo. Tôi sẽ phản hồi điểm mạnh, điểm yếu và hướng điều chỉnh.</p></div></div>
-  <div class="contact-grid">
-    <a class="ct" href="${cfg.zalo}"${ext(cfg.zalo)}><small>Zalo</small><div>${esc(cfg.phone)}</div></a>
-    <a class="ct" href="tel:${cfg.phone.replace(/\s/g, "")}"><small>Điện thoại</small><div>${esc(cfg.phone)}</div></a>
-    <a class="ct" href="${cfg.facebook}"${ext(cfg.facebook)}><small>Facebook</small><div>${esc(cfg.name)}</div></a>
-    <a class="ct" href="${cfg.tiktok}"${ext(cfg.tiktok)}><small>TikTok</small><div>${esc(cfg.name)}</div></a>
+  <div class="contact-wrap">
+    <a class="qr" href="${cfg.zalo}"${ext(cfg.zalo)}><img src="/zalo-qr.jpg" alt="Mã QR Zalo ${esc(cfg.name)}" width="200" height="200"><span>Quét mã để kết bạn Zalo</span></a>
+    <div class="contact-grid">
+    <a class="ct" href="tel:${cfg.phone.replace(/\s/g, "")}"><small>Hotline / Zalo</small><div>${esc(cfg.phone)}</div></a>
+    <a class="ct" href="tel:${cfg.phone2.replace(/\s/g, "")}"><small>Hotline 2</small><div>${esc(cfg.phone2)}</div></a>
+    <a class="ct" href="${cfg.zalo}"${ext(cfg.zalo)}><small>Zalo</small><div>Nhắn tin ngay</div></a>
+    <a class="ct" href="${cfg.youtube}"${ext(cfg.youtube)}><small>YouTube</small><div>${esc(cfg.youtubeHandle)}</div></a>
+    <a class="ct" href="${cfg.facebook}"${ext(cfg.facebook)}><small>Facebook</small><div>${esc(cfg.facebookName)}</div></a>
+    <a class="ct" href="${cfg.tiktok}"${ext(cfg.tiktok)}><small>TikTok</small><div>${esc(cfg.tiktokHandle)}</div></a>
+    </div>
   </div>
 </div></section>`;
 write("index.html", layout({ title: `${cfg.tagline} - Kiến thức PTKT, PTCB thực chiến`, desc: "Học phân tích kỹ thuật, phân tích cơ bản và quản trị vốn thực chiến cho nhà đầu tư Việt Nam. Review danh mục 1-1 miễn phí.", body: home }));
@@ -221,7 +248,7 @@ function listing(id) {
   </div>
   <div class="cards" data-cards>${list.map(card).join("")}</div>
   <p class="empty" data-empty>Không có bài phù hợp.</p>
-</div></section>`;
+</div></section>${id === "phan-tich-co-ban" ? videoSection() : ""}`;
   write(id ? `kien-thuc/${id}/index.html` : "kien-thuc/index.html", layout({ title: `${c ? c.name : "Kiến thức chứng khoán"} | ${cfg.name}`, desc: c ? c.desc : "Thư viện kiến thức chứng khoán thực chiến.", body, active: id || "", canonical: id ? `/kien-thuc/${id}/` : "/kien-thuc/" }));
 }
 listing(null); cfg.categories.forEach(c => listing(c.id));

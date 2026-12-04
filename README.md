@@ -24,3 +24,10 @@ Sửa `site.config.json` (số điện thoại, Zalo, Facebook, TikTok, YouTube,
 
 ## Chạy thử trên máy
 `npm install && npm run build` rồi mở thư mục `public/`.
+
+## Video phân tích cổ phiếu (YouTube)
+Trong `site.config.json`:
+- `stockVideoPlaylist`: dán ID playlist video phân tích cổ phiếu (phần sau `list=` trong link playlist), hoặc
+- `stockVideos`: danh sách từng video, ví dụ `[{ "id": "abc123XYZ", "ticker": "FPT", "title": "Phân tích FPT 2026" }]`
+
+Để trống cả hai thì web tự hiện video mới nhất của kênh.

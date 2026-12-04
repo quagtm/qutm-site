@@ -1,16 +1,16 @@
 {
   "name": "Quang W",
-  "brand": "What if Investment",
+  "brand": "Quang Wi Investment",
   "tagline": "Website chứng khoán Quang W",
   "role": "Chuyên viên môi giới chứng khoán",
   "company": "",
   "url": "https://qutm-site.vercel.app",
-  "phone": "0900 000 000",
-  "zalo": "https://zalo.me/",
+  "phone": "0985 600 588",
+  "zalo": "https://zaloapp.com/qr/p/11946ceccjtqq",
   "zaloGroup": "",
-  "facebook": "https://www.facebook.com/",
-  "tiktok": "https://www.tiktok.com/",
-  "youtube": "https://www.youtube.com/",
+  "facebook": "https://www.facebook.com/quang.tm1",
+  "tiktok": "https://www.tiktok.com/@quangwdautu",
+  "youtube": "https://www.youtube.com/@QuangWiInvestment",
   "openAccountUrl": "",
   "categories": [
     {
@@ -41,5 +41,13 @@
       "desc": "Giữ tiền trước, kiếm tiền sau.",
       "color": "#4a4541"
     }
-  ]
+  ],
+  "phone2": "0898 999 806",
+  "toolUrl": "https://quagtm.github.io/vnstock-analyzer/",
+  "tiktokHandle": "@quangwdautu",
+  "youtubeHandle": "@QuangWiInvestment",
+  "facebookName": "quang.tm1",
+  "youtubeChannelId": "UCBgEWX8qzrc5dWh2A85NziQ",
+  "stockVideoPlaylist": "",
+  "stockVideos": []
 }

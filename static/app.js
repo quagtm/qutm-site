@@ -47,3 +47,8 @@
     });
   }
 })();
+// YouTube: bấm thumbnail mới tải video
+document.querySelectorAll("[data-yt]").forEach(b => b.addEventListener("click", () => {
+  const t = b.querySelector(".vthumb"); if (!t || t.querySelector("iframe")) return;
+  t.innerHTML = `<iframe src="https://www.youtube.com/embed/${b.dataset.yt}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+}));
