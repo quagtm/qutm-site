@@ -152,7 +152,7 @@ function videoSection(compact = false) {
   const vids = cfg.stockVideos || [];
   const list = cfg.stockVideoPlaylist || ("UU" + (cfg.youtubeChannelId || "").slice(2));
   const inner = vids.length
-    ? `<div class="vgrid">${vids.slice(0, compact ? 6 : 99).map(v => `<button class="vcard" data-yt="${esc(v.id)}"><span class="vthumb"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="${esc(v.title)}"><span class="play"></span>${v.ticker ? `<span class="tk">${esc(v.ticker)}</span>` : ""}</span><b>${esc(v.title)}</b></button>`).join("")}</div>`
+    ? `<div class="vgrid${vids.length === 1 ? " one" : ""}">${vids.slice(0, compact ? 6 : 99).map(v => `<button class="vcard" data-yt="${esc(v.id)}"><span class="vthumb"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="${esc(v.title)}"><span class="play"></span>${v.ticker ? `<span class="tk">${esc(v.ticker)}</span>` : ""}</span><b>${esc(v.title)}</b></button>`).join("")}</div>`
     : `<div class="vembed"><iframe loading="lazy" src="https://www.youtube.com/embed/videoseries?list=${esc(list)}" title="Video phân tích cổ phiếu" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
   return `<section class="vsec" id="video-phan-tich"><div class="wrap">
   <div class="sec-title"><div><span class="eyebrow" style="color:${CATS["phan-tich-co-ban"].color}">PTCB trên YouTube</span><h2>Video phân tích cổ phiếu</h2><p>Phân tích doanh nghiệp, báo cáo tài chính và định giá từng mã cổ phiếu trên kênh ${esc(cfg.brand)}.</p></div><a class="more" href="${cfg.youtube}/videos"${ext(cfg.youtube)}>Xem tất cả trên YouTube</a></div>

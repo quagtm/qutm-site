@@ -49,5 +49,11 @@
   "facebookName": "quang.tm1",
   "youtubeChannelId": "UCBgEWX8qzrc5dWh2A85NziQ",
   "stockVideoPlaylist": "",
-  "stockVideos": []
+  "stockVideos": [
+    {
+      "id": "od_AsCngNVE",
+      "ticker": "MSR · VSC · HAH",
+      "title": "MSR VSC SÓNG MỚI TĂNG X2 | HAH ĐỊNH GIÁ 80?"
+    }
+  ]
 }
