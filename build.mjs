@@ -83,15 +83,15 @@ function layout({ title, desc, body, active = "", canonical = "/" }) {
 <header class="site"><div class="wrap nav">
   <a href="/" class="logo">${esc(cfg.name)}<span>.</span><small>${esc(cfg.brand)}</small></a>
   <ul class="menu">
-    <li><a href="${openAcc}"${ext(openAcc)}>Mở tài khoản</a></li>
     ${cfg.categories.map(c => `<li><a href="/kien-thuc/${c.id}/" class="${active === c.id ? "active" : ""}">${c.id === "quan-tri-von" ? "Quản trị vốn" : esc(c.name)}</a>${drop(c.id)}</li>`).join("")}
     <li><a href="/#diem-tin-sang">Điểm Tin Sáng</a></li>
     <li><a href="/#ctv">CTV</a></li>
     <li><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ PTKT</a></li>
+    <li><a href="/#lien-he">Liên hệ</a></li>
   </ul>
   <div class="nav-right">
     <button class="search-btn" data-search>Tìm bài</button>
-    <a href="/#lien-he" class="btn btn-primary btn-sm">Liên hệ</a>
+    <a href="${openAcc}"${ext(openAcc)} class="btn btn-primary btn-sm">Mở tài khoản</a>
     <button class="burger" data-burger>Menu</button>
   </div>
 </div>
