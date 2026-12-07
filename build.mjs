@@ -35,6 +35,11 @@ function cover(cat, seed, label = true, date = null) {
       g += `<rect x="${x - 8}" y="${Math.min(o, cl)}" width="16" height="${Math.max(3, Math.abs(cl - o))}" rx="2" fill="${up ? "#fff" : "rgba(255,255,255,.35)"}"/>`;
       y = Math.max(80, Math.min(270, cl));
     }
+  } else if (cat === "mau-hinh-gia") {
+    const lift = r() * 20;
+    g += `<polyline points="40,290 110,170 150,95" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`;
+    g += `<path d="M150,95 C200,95 220,${240 + lift} 320,${240 + lift} C420,${240 + lift} 440,98 490,98 L515,135 L540,120 L600,45" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`;
+    g += `<line x1="140" y1="95" x2="610" y2="95" stroke="#fff" stroke-opacity=".7" stroke-dasharray="8 6"/>`;
   } else if (cat === "smart-money") {
     const pts = [[60, 250], [150, 150], [200, 200], [300, 95], [345, 140], [430, 60], [470, 110], [580, 40]];
     g += `<rect x="175" y="180" width="420" height="34" fill="#fff" fill-opacity=".22"/>`;

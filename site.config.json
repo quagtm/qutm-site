@@ -31,6 +31,16 @@
       "parent": "phan-tich-ky-thuat"
     },
     {
+      "id": "mau-hinh-gia",
+      "name": "Mẫu hình giá",
+      "short": "Mẫu hình",
+      "desc": "Nhận diện mẫu hình kèm thống kê thực tế trên cổ phiếu Việt Nam, 12 bài.",
+      "color": "#6B5A4D",
+      "nav": false,
+      "series": true,
+      "parent": "phan-tich-ky-thuat"
+    },
+    {
       "id": "phan-tich-co-ban",
       "name": "Phân tích cơ bản",
       "short": "PTCB",
