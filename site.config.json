@@ -21,6 +21,16 @@
       "color": "#B87333"
     },
     {
+      "id": "smart-money",
+      "name": "Smart Money Concept (SMC)",
+      "short": "SMC",
+      "desc": "Đọc dấu chân dòng tiền lớn, chuỗi 8 bài: cấu trúc, thanh khoản, order block, Wyckoff.",
+      "color": "#8f5626",
+      "nav": false,
+      "series": true,
+      "parent": "phan-tich-ky-thuat"
+    },
+    {
       "id": "phan-tich-co-ban",
       "name": "Phân tích cơ bản",
       "short": "PTCB",

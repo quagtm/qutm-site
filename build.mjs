@@ -35,6 +35,12 @@ function cover(cat, seed, label = true, date = null) {
       g += `<rect x="${x - 8}" y="${Math.min(o, cl)}" width="16" height="${Math.max(3, Math.abs(cl - o))}" rx="2" fill="${up ? "#fff" : "rgba(255,255,255,.35)"}"/>`;
       y = Math.max(80, Math.min(270, cl));
     }
+  } else if (cat === "smart-money") {
+    const pts = [[60, 250], [150, 150], [200, 200], [300, 95], [345, 140], [430, 60], [470, 110], [580, 40]];
+    g += `<rect x="175" y="180" width="420" height="34" fill="#fff" fill-opacity=".22"/>`;
+    g += `<line x1="150" y1="150" x2="600" y2="150" stroke="#fff" stroke-opacity=".7" stroke-dasharray="8 6"/>`;
+    g += `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`;
+    g += `<text x="${230 + r() * 40}" y="142" fill="#fff" font-family="Arial" font-weight="700" font-size="22">BOS</text>`;
   } else if (cat === "phan-tich-co-ban") {
     for (let i = 0; i < 8; i++) {
       const h = 50 + i * 22 + r() * 30, x = 80 + i * 62;
@@ -62,7 +68,7 @@ ${label ? `<span class="lbl">${esc(c.short)}</span>` : ""}${date ? `<span class=
 function layout({ title, desc, body, active = "", canonical = "/" }) {
   const drop = id => {
     const posts = articles.filter(a => a.category === id).slice(0, 7);
-    return `<div class="drop">${posts.map(p => `<a href="/bai-viet/${p.slug}/">${esc(p.title)}</a>`).join("")}${id === "phan-tich-co-ban" ? `<a href="/kien-thuc/phan-tich-co-ban/#video-phan-tich">Video phân tích cổ phiếu</a>` : ""}<a class="all" href="/kien-thuc/${id}/">Xem tất cả</a></div>`;
+    return `<div class="drop">${posts.map(p => `<a href="/bai-viet/${p.slug}/">${esc(p.title)}</a>`).join("")}${id === "phan-tich-co-ban" ? `<a href="/kien-thuc/phan-tich-co-ban/#video-phan-tich">Video phân tích cổ phiếu</a>` : ""}${cfg.categories.filter(x => x.parent === id).map(x => `<a class="all" href="/kien-thuc/${x.id}/">Chuỗi bài ${esc(x.name)}</a>`).join("")}<a class="all" href="/kien-thuc/${id}/">Xem tất cả</a></div>`;
   };
   return `<!DOCTYPE html>
 <html lang="vi"><head>
@@ -83,7 +89,7 @@ function layout({ title, desc, body, active = "", canonical = "/" }) {
 <header class="site"><div class="wrap nav">
   <a href="/" class="logo">${esc(cfg.name)}<span>.</span><small>${esc(cfg.brand)}</small></a>
   <ul class="menu">
-    ${cfg.categories.map(c => `<li><a href="/kien-thuc/${c.id}/" class="${active === c.id ? "active" : ""}">${c.id === "quan-tri-von" ? "Quản trị vốn" : esc(c.name)}</a>${drop(c.id)}</li>`).join("")}
+    ${cfg.categories.filter(c => c.nav !== false).map(c => `<li><a href="/kien-thuc/${c.id}/" class="${active === c.id || CATS[active]?.parent === c.id ? "active" : ""}">${c.id === "quan-tri-von" ? "Quản trị vốn" : esc(c.name)}</a>${drop(c.id)}</li>`).join("")}
     <li><a href="/#diem-tin-sang">Điểm Tin Sáng</a></li>
     <li><a href="/#ctv">CTV</a></li>
     <li><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ PTKT</a></li>
@@ -265,7 +271,7 @@ for (const a of articles) {
   const next = sameCat[idx + 1];
   const body = `<div class="phead"><div class="wrap">
   <div class="crumbs"><a href="/">Trang chủ</a><span>/</span><a href="/kien-thuc/${c.id}/">${esc(c.name)}</a></div>
-  <span class="pill" style="background:${c.color}">${esc(c.name)}</span>
+  <span class="pill" style="background:${c.color}">${esc(c.name)}${c.series ? ` · Bài ${idx + 1}/${sameCat.length}` : ""}</span>
   <h1 style="margin-top:12px">${esc(a.title)}</h1><p>${esc(a.excerpt)}</p>
   <div class="ameta"><span>Tác giả: <b>${esc(cfg.name)}</b></span><span>Cập nhật: <b>${fmtDate(a.date)}</b></span><span><b>${a.minutes}</b> phút đọc</span><span>Cấp độ: <b>${esc(a.level || "Cơ bản")}</b></span></div>
 </div></div>
@@ -276,6 +282,7 @@ for (const a of articles) {
     <p class="note">Bài viết mang tính chia sẻ kiến thức, không phải khuyến nghị mua bán. Các ví dụ minh họa có thể đã được đơn giản hóa.</p>
   </article>
   <aside><div class="side-box">
+    ${c.series ? `<nav class="toc series"><h4>${esc(c.name)}</h4>${sameCat.map((x, k) => `<a href="/bai-viet/${x.slug}/" class="${x.slug === a.slug ? "cur" : ""}">${k + 1}. ${esc(x.title.replace(/^SMC bài \d+:\s*/, ""))}</a>`).join("")}</nav>` : ""}
     ${a.toc.length ? `<nav class="toc"><h4>Nội dung bài</h4>${a.toc.map(t => `<a href="#${t.id}">${esc(t.text)}</a>`).join("")}</nav>` : ""}
     <div class="side-cta"><h4>Review danh mục miễn phí</h4><p>Gửi ảnh chụp danh mục, nhận nhận xét điểm mạnh, điểm yếu và hướng tái cơ cấu.</p><a class="btn btn-primary btn-sm" href="${contactUrl}"${ext(contactUrl)}>Nhắn Zalo ngay</a></div>
   </div></aside>
