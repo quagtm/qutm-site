@@ -48,4 +48,3 @@ Giá đang trong xu hướng, nhảy gap theo hướng cũ, đi ngang vài phiê
 3. **Gap sau một chuỗi tăng dài kèm khối lượng kỷ lục** thường là gap kiệt sức: chốt lời một phần.
 4. **Đảo chiều hình đảo ở đỉnh** trên cổ phiếu đang nắm giữ: tín hiệu cảnh báo mạnh, nên hạ tỷ trọng.
 
-*Nguồn số liệu: Bulkowski Việt Nam - Atlas mẫu hình giá trên thị trường chứng khoán Việt Nam, Ấn bản 1 (Bloger Chim Cut).*

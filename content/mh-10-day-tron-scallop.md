@@ -60,4 +60,3 @@ Với scallop tăng, mức tăng tốt nhất trung vị gần 25% nhưng mức 
 3. Cắt lỗ dưới đáy nhịp điều chỉnh gần nhất, không cần đặt dưới đáy bát vì quá xa.
 4. Đỉnh tròn trên cổ phiếu đang nắm giữ: giảm dần tỷ trọng thay vì bán toàn bộ.
 
-*Nguồn số liệu: Bulkowski Việt Nam - Atlas mẫu hình giá trên thị trường chứng khoán Việt Nam, Ấn bản 1 (Bloger Chim Cut).*

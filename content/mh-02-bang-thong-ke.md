@@ -97,4 +97,3 @@ Với mẫu hình giảm, "đạt mục tiêu" nghĩa là giá giảm tiếp. Tr
 
 > Thống kê là lịch sử đã đo được, không phải lời hứa về tương lai. Hãy dùng bảng này để biết nên kỳ vọng bao nhiêu và chuẩn bị cho kịch bản thất bại, không phải để chắc chắn về kết quả.
 
-*Nguồn số liệu: Bulkowski Việt Nam - Atlas mẫu hình giá trên thị trường chứng khoán Việt Nam, Ấn bản 1 (Bloger Chim Cut). Tài liệu phát hành miễn phí cho cộng đồng.*

@@ -10,7 +10,7 @@ keywords: [mau hinh gia, chart pattern, xac nhan, muc tieu gia, that bai, keo ng
 
 Biểu đồ giá có sức hút vì nó biến dòng lệnh hỗn loạn thành những hình dạng dễ nhớ: cốc tay cầm, vai đầu vai, lá cờ, tam giác. Nhưng một hình đẹp trên biểu đồ chỉ có giá trị khi trả lời được hai câu hỏi: **mẫu có được nhận diện đúng chuẩn không**, và **sau khi xác nhận, giá thực sự hành xử ra sao**.
 
-Chuyên mục này tổng hợp các mẫu hình giá phổ biến, kèm số liệu thống kê đo trên cổ phiếu Việt Nam từ tài liệu *Bulkowski Việt Nam* để bạn biết nên kỳ vọng bao nhiêu.
+Chuyên mục này tổng hợp các mẫu hình giá phổ biến, kèm số liệu thống kê đo trên cổ phiếu Việt Nam để bạn biết nên kỳ vọng bao nhiêu.
 
 ## 1. Hai nhóm mẫu hình
 
@@ -55,4 +55,3 @@ Một mẫu có tỷ lệ đạt cao nhưng thường kéo ngược sâu có th�
 
 > Mẫu hình là bản đồ xác suất, không phải lời tiên tri. Giá trị lớn nhất của nó là giúp bạn biết khi nào nên chậm lại và chuẩn bị cho kịch bản sai.
 
-*Nguồn số liệu: Bulkowski Việt Nam - Atlas mẫu hình giá trên thị trường chứng khoán Việt Nam, Ấn bản 1 (Bloger Chim Cut). Tài liệu phát hành miễn phí cho cộng đồng.*

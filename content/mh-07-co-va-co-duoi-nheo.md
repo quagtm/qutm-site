@@ -62,4 +62,3 @@ Những điều dữ liệu cho thấy:
 3. **Cắt lỗ chặt** dưới đáy thân cờ, vì tỷ lệ thất bại cao.
 4. **Chốt lời nhanh hơn** so với các mẫu tích lũy dài như cốc tay cầm hay đáy tròn.
 
-*Nguồn số liệu: Bulkowski Việt Nam - Atlas mẫu hình giá trên thị trường chứng khoán Việt Nam, Ấn bản 1 (Bloger Chim Cut).*

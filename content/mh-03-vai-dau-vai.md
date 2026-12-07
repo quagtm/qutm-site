@@ -60,4 +60,3 @@ Một vài điểm đáng chú ý từ dữ liệu:
 
 > Vai đầu vai nổi tiếng nhưng không phải mẫu đáng tin nhất. Hãy đối xử với nó như một tín hiệu cần xác nhận kỹ, và luôn có kế hoạch cho kịch bản thất bại.
 
-*Nguồn số liệu: Bulkowski Việt Nam - Atlas mẫu hình giá trên thị trường chứng khoán Việt Nam, Ấn bản 1 (Bloger Chim Cut).*

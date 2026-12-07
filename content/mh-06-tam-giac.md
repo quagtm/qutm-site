@@ -61,4 +61,3 @@ Tam giác hình thành khi biên độ dao động của giá thu hẹp dần gi
 3. Cắt lỗ dưới đáy gần nhất trong tam giác.
 4. Khối lượng thường giảm dần trong lúc tam giác hình thành và bùng lên khi phá vỡ. Phá vỡ với khối lượng thấp dễ thất bại.
 
-*Nguồn số liệu: Bulkowski Việt Nam - Atlas mẫu hình giá trên thị trường chứng khoán Việt Nam, Ấn bản 1 (Bloger Chim Cut).*

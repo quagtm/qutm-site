@@ -278,7 +278,6 @@ for (const a of articles) {
   <div class="crumbs"><a href="/">Trang chủ</a><span>/</span><a href="/kien-thuc/${c.id}/">${esc(c.name)}</a></div>
   <span class="pill" style="background:${c.color}">${esc(c.name)}${c.series ? ` · Bài ${idx + 1}/${sameCat.length}` : ""}</span>
   <h1 style="margin-top:12px">${esc(a.title)}</h1><p>${esc(a.excerpt)}</p>
-  <div class="ameta"><span>Tác giả: <b>${esc(cfg.name)}</b></span><span>Cập nhật: <b>${fmtDate(a.date)}</b></span><span><b>${a.minutes}</b> phút đọc</span><span>Cấp độ: <b>${esc(a.level || "Cơ bản")}</b></span></div>
 </div></div>
 <div class="wrap art-wrap">
   <article class="prose">${a.html}

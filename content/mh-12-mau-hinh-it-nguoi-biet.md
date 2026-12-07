@@ -59,4 +59,3 @@ Hai mẫu nến này phù hợp để **tinh chỉnh điểm vào** hơn là là
 3. **Dead-Cat Bounce** là lời nhắc kỷ luật: sau tin xấu nghiêm trọng, chờ cấu trúc mới hình thành thay vì bắt dao rơi.
 4. Với mọi mẫu: tỷ lệ đạt cao nhưng mục tiêu gần thì lợi nhuận kỳ vọng vẫn nhỏ. Hãy luôn tính tỷ lệ lợi nhuận trên rủi ro trước khi vào lệnh.
 
-*Nguồn số liệu: Bulkowski Việt Nam - Atlas mẫu hình giá trên thị trường chứng khoán Việt Nam, Ấn bản 1 (Bloger Chim Cut).*

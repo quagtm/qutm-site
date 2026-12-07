@@ -66,4 +66,3 @@ Ba đáy cao dần chính là hình ảnh của **cấu trúc tăng** (đáy sau
 3. **Cảnh giác cú thủng biên dưới rồi rút lên**: đó có thể là cú quét thanh khoản trước khi tăng (giống cú Spring trong Wyckoff).
 4. Hộp càng dài và càng hẹp thì cú phá vỡ thường càng mạnh.
 
-*Nguồn số liệu: Bulkowski Việt Nam - Atlas mẫu hình giá trên thị trường chứng khoán Việt Nam, Ấn bản 1 (Bloger Chim Cut).*

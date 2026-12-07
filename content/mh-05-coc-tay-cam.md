@@ -56,4 +56,3 @@ Biến thể **cốc tay cầm đảo ngược** (cốc úp, cảnh báo giảm)
 4. **Chốt lời một phần** tại mốc 0,5x chiều cao cốc, phần còn lại theo xu hướng.
 5. **Kết hợp phân tích cơ bản**: cốc tay cầm trên cổ phiếu có lợi nhuận tăng trưởng tốt thường cho kết quả tốt hơn.
 
-*Nguồn số liệu: Bulkowski Việt Nam - Atlas mẫu hình giá trên thị trường chứng khoán Việt Nam, Ấn bản 1 (Bloger Chim Cut).*

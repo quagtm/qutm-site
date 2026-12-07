@@ -72,4 +72,3 @@ Hai đỉnh là bản đối xứng: xác nhận khi giá đóng cửa thủng �
 3. Đặt cắt lỗ dưới đáy thứ hai.
 4. Nếu đáy thứ hai thủng sâu dưới đáy thứ nhất rồi rút chân lên, đó có thể là cú quét thanh khoản (xem chuỗi SMC), thường là tín hiệu mạnh hơn.
 
-*Nguồn số liệu: Bulkowski Việt Nam - Atlas mẫu hình giá trên thị trường chứng khoán Việt Nam, Ấn bản 1 (Bloger Chim Cut).*

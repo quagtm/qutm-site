@@ -62,4 +62,3 @@ Giá mở rộng biên độ rồi thu hẹp lại, tạo hình thoi. Trên cổ
 2. **Nêm tăng** sau nhịp tăng dài: siết cắt lỗ, chốt dần khi thủng biên dưới kèm khối lượng.
 3. **Mẫu mở rộng**: hạn chế giao dịch, hoặc giảm khối lượng vì biến động lớn làm điểm cắt lỗ xa.
 
-*Nguồn số liệu: Bulkowski Việt Nam - Atlas mẫu hình giá trên thị trường chứng khoán Việt Nam, Ấn bản 1 (Bloger Chim Cut).*
