@@ -25,7 +25,7 @@ Cốc tay cầm được William O'Neil phổ biến trong phương pháp CANSLI
 
 ## Cách nhận diện
 
-1. **Nhịp tăng trước đó đáng kể.** Tài liệu Bulkowski Việt Nam yêu cầu giá tăng ít nhất khoảng 30% trước khi hình thành cốc. Không có nhịp tăng trước thì không phải mẫu tiếp diễn.
+1. **Nhịp tăng trước đó đáng kể.** Tiêu chuẩn thường dùng là giá đã tăng ít nhất khoảng 30% trước khi hình thành cốc. Không có nhịp tăng trước thì không phải mẫu tiếp diễn.
 2. **Lòng cốc hình chữ U**, tròn đều, không phải chữ V nhọn. Lòng cốc tròn cho thấy người bán cạn dần một cách từ tốn.
 3. **Hai vành cốc gần ngang nhau.** Vành phải hồi về gần đỉnh cũ.
 4. **Tay cầm** là nhịp điều chỉnh ngắn và **nông** ở nửa trên của cốc, khối lượng giảm dần. Tay cầm quá sâu (rơi xuống nửa dưới cốc) là dấu hiệu yếu.
