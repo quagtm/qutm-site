@@ -271,6 +271,29 @@ function listing(id) {
 }
 listing(null); cfg.categories.forEach(c => listing(c.id));
 
+
+/* ---------- mini chart giá cổ phiếu (data/<TICKER>.json) ---------- */
+function miniChart(t) {
+  const f = path.join(ROOT, "data", `${t}.json`);
+  if (!fs.existsSync(f)) return "";
+  const d = JSON.parse(fs.readFileSync(f, "utf8"));
+  const cl = d.close, W = 300, H = 110, P = 4;
+  const mn = Math.min(...cl), mx = Math.max(...cl);
+  const x = i => P + i * (W - 2 * P) / (cl.length - 1), y = v => P + (mx - v) * (H - 2 * P) / (mx - mn || 1);
+  const pts = cl.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const last = cl[cl.length - 1], first = cl[0], chg = (last / first - 1) * 100;
+  const up = chg >= 0, col = up ? "#3fa66b" : "#e05a4f";
+  const fmt = v => Math.round(v).toLocaleString("vi-VN");
+  return `<div class="mini-chart">
+  <div class="mc-head"><b>${esc(t)}</b><span>HOSE</span></div>
+  <div class="mc-price">${fmt(last)}<small style="color:${col}">${up ? "+" : ""}${chg.toFixed(1).replace(".", ",")}%</small></div>
+  <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Biểu đồ giá ${esc(t)}"><defs><linearGradient id="mcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+  <polygon points="${P},${H} ${pts} ${W - P},${H}" fill="url(#mcg)"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+  <div class="mc-foot"><span>Cao nhất ${fmt(mx)}</span><span>Thấp nhất ${fmt(mn)}</span></div>
+  <div class="mc-note">Giá đóng cửa ${esc(d.first)} - ${esc(d.updated)} (đồng, giá điều chỉnh)</div>
+</div>`;
+}
+
 /* ---------- articles ---------- */
 for (const a of articles) {
   const c = CATS[a.category];
@@ -278,11 +301,12 @@ for (const a of articles) {
   const idx = sameCat.findIndex(x => x.slug === a.slug);
   const related = sameCat.filter(x => x.slug !== a.slug).slice(0, 3);
   const next = sameCat[idx + 1];
-  const body = `<div class="phead"><div class="wrap">
+  const mini = a.ticker ? miniChart(a.ticker) : "";
+  const body = `<div class="phead"><div class="wrap${mini ? " phead-grid" : ""}"><div>
   <div class="crumbs"><a href="/">Trang chủ</a><span>/</span><a href="/kien-thuc/${c.id}/">${esc(c.name)}</a></div>
-  <span class="pill" style="background:${c.color}">${esc(c.name)}${c.series ? ` · Bài ${idx + 1}/${sameCat.length}` : ""}</span>
+  <div class="phead-top">${a.logo ? `<span class="co-logo"><img src="${esc(a.logo)}" alt="Logo ${esc(a.ticker || "")}"></span>` : ""}<span class="pill" style="background:${c.color}">${esc(c.name)}${c.series ? ` · Bài ${idx + 1}/${sameCat.length}` : ""}</span>${a.ticker ? `<span class="pill tk-pill">${esc(a.ticker)}</span>` : ""}</div>
   <h1 style="margin-top:12px">${esc(a.title)}</h1><p>${esc(a.excerpt)}</p>
-</div></div>
+</div>${mini}</div></div>
 <div class="wrap art-wrap">
   <article class="prose">${a.html}
     <div class="end-cta"><div><h4>${next ? "Bài tiếp theo: " + esc(next.title) : "Muốn áp dụng vào danh mục của bạn?"}</h4><p>${next ? esc(next.excerpt) : "Gửi danh mục qua Zalo, tôi review miễn phí trong 24 giờ."}</p></div>

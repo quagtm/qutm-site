@@ -283,3 +283,17 @@ footer.site{background:#1f1d1b;color:#b5a596;padding:52px 0 28px;font-size:14px}
 .toc.series a.cur{color:var(--orange);font-weight:700}
 @media (max-width:980px){.art-wrap{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1420px){.menu,.nav-right .btn{display:none}.burger{display:block}}
+.phead-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:center}
+.phead-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.co-logo{width:64px;height:64px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
+.co-logo img{width:100%;height:100%;object-fit:contain}
+.tk-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.mini-chart{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 18px 14px}
+.mc-head{display:flex;justify-content:space-between;align-items:baseline}
+.mc-head b{font-size:17px}.mc-head span{font-size:12px;color:#b5a596}
+.mc-price{font-size:28px;font-weight:800;margin:4px 0 8px}
+.mc-price small{font-size:14px;font-weight:700;margin-left:10px}
+.mini-chart svg{width:100%;height:110px;display:block}
+.mc-foot{display:flex;justify-content:space-between;font-size:12.5px;color:#E7D4C2;margin-top:8px}
+.mc-note{font-size:11.5px;color:#b5a596;margin-top:6px}
+@media (max-width:980px){.phead-grid{grid-template-columns:minmax(0,1fr);gap:24px}}

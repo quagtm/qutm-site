@@ -5,6 +5,8 @@ order: 1
 level: Phân tích cổ phiếu
 date: 2026-12-10
 excerpt: Từ 26.500 TEU cuối 2024 lên khoảng 80.400 TEU năm 2029 nhờ 10 tàu đóng mới đã ký. Mô hình DCF kịch bản cơ sở cho giá trị khoảng 81.600 đồng/cổ phiếu sau pha loãng. Phân tích động lực, nguồn vốn, định giá và rủi ro.
+ticker: HAH
+logo: /logo-HAH.jpg
 keywords: [hah, hai an, van tai bien, doi tau, container, teu, dcf, dinh gia, phan tich doanh nghiep, chung quyen]
 ---
 
