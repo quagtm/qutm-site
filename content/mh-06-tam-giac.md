@@ -5,6 +5,7 @@ order: 6
 level: Cơ bản
 date: 2026-12-07
 excerpt: Ba dạng tam giác với ba câu chuyện cung cầu khác nhau. Tam giác tăng có tỷ lệ đạt 74% và thất bại khoảng 12% trên cổ phiếu Việt Nam. Cách nhận diện và chọn điểm vào.
+thumb: tri
 keywords: [tam giac tang, tam giac giam, tam giac can, triangle, ascending, descending, symmetrical]
 ---
 

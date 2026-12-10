@@ -5,6 +5,7 @@ order: 3
 level: Cơ bản
 date: 2026-12-07
 excerpt: Mẫu đảo chiều kinh điển nhất, nhưng trên cổ phiếu Việt Nam số mẫu đạt chuẩn khá ít và đường đi sau phá vỡ thường rung lắc. Cách nhận diện, đo mục tiêu và đọc số liệu thực tế.
+thumb: hns
 keywords: [vai dau vai, head and shoulders, duong co, dao chieu, vai dau vai nguoc]
 ---
 

@@ -5,6 +5,7 @@ order: 5
 level: Cơ bản
 date: 2026-12-07
 excerpt: Cốc tay cầm là mẫu tiếp diễn tăng được ưa chuộng nhất. Trên hơn 3.000 mẫu cổ phiếu Việt Nam, 77% chạm mốc nửa chiều cao cốc và tỷ lệ thất bại khoảng 13%. Cách nhận diện đúng chuẩn và đọc đường đi sau phá vỡ.
+thumb: cup
 keywords: [coc tay cam, cup and handle, william oneil, canslim, nen tich luy, chu u]
 ---
 

@@ -5,6 +5,7 @@ order: 12
 level: Nâng cao
 date: 2026-12-07
 excerpt: Đáy ống (Pipe), đáy sừng (Horn), Bump-and-Run, Measured Move, Dead-Cat Bounce, Inside Day và Three Methods. Nhiều mẫu ít được nhắc tới lại có tỷ lệ thất bại thấp hơn các mẫu kinh điển trên cổ phiếu Việt Nam.
+thumb: misc
 keywords: [pipe bottom, horn bottom, bump and run, dead cat bounce, measured move, inside day, three methods, mau hinh hiem]
 ---
 

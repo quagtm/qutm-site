@@ -5,6 +5,7 @@ order: 4
 level: Trung cấp
 date: 2026-12-07
 excerpt: Hai đáy không phải mẫu nào cũng giống nhau. Đáy nhọn (Adam) và đáy tròn (Eve) kết hợp thành bốn biến thể với xác suất khác nhau. Hai đáy Adam & Adam có tỷ lệ thất bại thấp nhất trên cổ phiếu Việt Nam.
+thumb: dbl
 keywords: [hai day, hai dinh, double bottom, double top, adam eve, chu w, chu m]
 ---
 

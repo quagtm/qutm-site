@@ -5,6 +5,7 @@ order: 1
 level: Cơ bản
 date: 2026-12-07
 excerpt: Mẫu hình giá chỉ có giá trị khi được nhận diện nhất quán, chờ xác nhận bằng giá đóng cửa và đọc kèm xác suất thất bại. Năm khái niệm cần nắm trước khi học từng mẫu cụ thể.
+thumb: overview
 keywords: [mau hinh gia, chart pattern, xac nhan, muc tieu gia, that bai, keo nguoc]
 ---
 

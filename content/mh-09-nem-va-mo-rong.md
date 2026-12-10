@@ -5,6 +5,7 @@ order: 9
 level: Trung cấp
 date: 2026-12-07
 excerpt: Nêm giảm báo hiệu lực bán cạn dần, nêm tăng cảnh báo đà tăng yếu đi. Mẫu hình mở rộng (loa) phản ánh thị trường biến động mạnh, nhiều mẫu nhưng đường đi rất rung lắc.
+thumb: wedge
 keywords: [nem tang, nem giam, wedge, mo rong, broadening, loa phong thanh, kim cuong, diamond]
 ---
 

@@ -5,6 +5,7 @@ order: 11
 level: Trung cấp
 date: 2026-12-07
 excerpt: Không phải gap nào cũng được lấp. Gap phá nền và gap tiếp diễn gần như không bị lấp ngay, trong khi gap vùng dao động thường bị lấp trong 2 phiên. Cách phân biệt bốn loại gap và mẫu Island Reversal.
+thumb: gap
 keywords: [gap, khoang trong gia, gap pha nen, breakaway, gap tiep dien, gap kiet suc, island reversal, hinh dao]
 ---
 

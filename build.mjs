@@ -23,10 +23,32 @@ const ext = u => /^https?:/.test(u) ? ` target="_blank" rel="noopener"` : "";
 function rng(seed) { let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
 
 /* ---------- cover art (SVG sinh tự động theo chuyên mục) ---------- */
-function cover(cat, seed, label = true, date = null) {
+function cover(cat, seed, label = true, date = null, opt = {}) {
   const c = CATS[cat]; const r = rng(seed); const W = 640, H = 340; let g = "";
   const id = "g" + slugify(seed).slice(0, 20);
-  if (cat === "phan-tich-ky-thuat") {
+  const L = (pts, w = 5) => `<polyline points="${pts}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const D = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" stroke-dasharray="9 7"/>`;
+  const T = (x, y, s) => `<text x="${x}" y="${y}" fill="#fff" fill-opacity=".9" font-family="Arial" font-weight="700" font-size="17" text-anchor="middle">${s}</text>`;
+  const PT = {
+    overview: L("40,250 100,180 130,205 190,120 225,150") + L("270,110 320,200 360,140 400,200 450,110") + `<path d="M480,120 C500,230 590,230 610,120" fill="none" stroke="#fff" stroke-width="5"/>`,
+    table: Array.from({ length: 4 }, (_, i) => `<rect x="90" y="${70 + i * 55}" width="460" height="40" rx="6" fill="#fff" fill-opacity="${0.12 + (i % 2) * 0.1}"/>`).join("") + [0, 1, 2, 3].map(i => `<rect x="${380}" y="${80 + i * 55}" width="${60 + i * 40}" height="20" rx="4" fill="#fff" fill-opacity=".85"/>`).join(""),
+    hns: L("40,270 120,150 170,200 260,70 350,200 410,155 480,280 560,300") + D(140, 200, 450, 200) + T(120, 135, "VAI") + T(260, 55, "ĐẦU") + T(410, 140, "VAI"),
+    dbl: L("60,60 170,250 260,140 360,250 470,90 560,40") + D(200, 140, 520, 140) + T(170, 285, "ĐÁY 1") + T(360, 285, "ĐÁY 2"),
+    cup: L("40,260 110,150 140,90") + `<path d="M140,90 C200,90 220,250 320,250 C420,250 440,95 480,95" fill="none" stroke="#fff" stroke-width="5"/>` + L("480,95 505,130 530,118 560,70 600,40") + D(130, 92, 610, 92),
+    tri: `<line x1="80" y1="90" x2="500" y2="90" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><line x1="80" y1="270" x2="500" y2="105" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>` + L("80,270 150,90 200,215 270,90 320,170 380,90 420,135 470,92 540,40 590,25"),
+    flag: L("60,290 100,270 150,90") + `<line x1="150" y1="90" x2="420" y2="160" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><line x1="160" y1="160" x2="420" y2="225" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>` + L("150,90 200,160 250,115 300,185 350,140 400,205 460,110 560,40"),
+    rect: `<rect x="110" y="100" width="380" height="140" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="9 7"/>` + L("40,40 110,240 170,100 240,240 300,100 370,240 430,100 490,240 560,60 600,30"),
+    wedge: `<line x1="70" y1="60" x2="520" y2="210" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><line x1="70" y1="180" x2="520" y2="245" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>` + L("70,60 140,190 200,100 280,210 340,150 410,225 460,190 520,230 580,80"),
+    round: `<path d="M60,70 C130,300 470,300 540,90" fill="none" stroke="#fff" stroke-width="5"/>` + L("540,90 570,60 600,40") + D(50, 70, 610, 70),
+    gap: [[90, 230, 260], [150, 200, 245], [210, 180, 225]].map(([x, t, b]) => `<rect x="${x - 14}" y="${t}" width="28" height="${b - t}" rx="3" fill="#fff" fill-opacity=".8"/><line x1="${x}" y1="${t - 18}" x2="${x}" y2="${b + 18}" stroke="#fff"/>`).join("") + `<rect x="250" y="120" width="340" height="55" fill="#fff" fill-opacity=".14"/>` + [[340, 60, 115], [400, 40, 100], [460, 30, 85]].map(([x, t, b]) => `<rect x="${x - 14}" y="${t}" width="28" height="${b - t}" rx="3" fill="#fff" fill-opacity=".8"/><line x1="${x}" y1="${t - 15}" x2="${x}" y2="${b + 15}" stroke="#fff"/>`).join("") + T(420, 155, "GAP"),
+    misc: [[170, 80, 140, 300], [230, 85, 140, 295], [400, 110, 160, 290], [460, 70, 120, 160], [520, 105, 150, 285]].map(([x, t, bt, lo]) => `<line x1="${x}" y1="${t - 15}" x2="${x}" y2="${lo}" stroke="#fff" stroke-width="3"/><rect x="${x - 16}" y="${t}" width="32" height="${bt - t}" rx="3" fill="#fff" fill-opacity=".85"/>`).join("") + T(200, 50, "PIPE") + T(460, 40, "HORN"),
+  };
+  if (opt.logo) {
+    g += `<rect x="${W / 2 - 95}" y="${H / 2 - 95}" width="190" height="190" rx="26" fill="#fff"/><image href="${opt.logo}" x="${W / 2 - 85}" y="${H / 2 - 85}" width="170" height="170" preserveAspectRatio="xMidYMid meet"/>`;
+    if (opt.ticker) g += `<text x="${W / 2 + 120}" y="${H / 2 + 12}" fill="#fff" font-family="Arial" font-weight="800" font-size="40">${esc(opt.ticker)}</text>`;
+  } else if (opt.thumb && PT[opt.thumb]) {
+    g += PT[opt.thumb];
+  } else if (cat === "phan-tich-ky-thuat") {
     let y = 200;
     for (let i = 0; i < 18; i++) {
       const x = 60 + i * 30, o = y, cl = y + (r() - 0.56) * 46, hi = Math.min(o, cl) - r() * 22 - 4, lo = Math.max(o, cl) + r() * 22 + 4;
@@ -131,7 +153,7 @@ ${body}
 }
 
 const card = a => `<a class="card" href="/bai-viet/${a.slug}/" data-cat="${a.category}" data-text="${esc((a.title + " " + a.excerpt).toLowerCase())}">
-${cover(a.category, a.slug, true, a.date)}
+${cover(a.category, a.slug, true, a.date, a)}
 <div class="body"><div class="meta"><span class="cat" style="color:${CATS[a.category].color}">${esc(CATS[a.category].name)}</span><span>${a.minutes} phút đọc</span></div>
 <h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p></div></a>`;
 
@@ -182,7 +204,7 @@ function catBlock(id, i) {
   return `<section class="${i % 2 ? "" : "bg-soft"}"><div class="wrap">
   <div class="sec-title"><div><span class="eyebrow" style="color:${c.color}">${esc(c.short)}</span><h2>${esc(c.name)}</h2><p>${esc(c.desc)}</p></div><a class="more" href="/kien-thuc/${id}/">Xem tất cả ${list.length} bài</a></div>
   <div class="block ${i % 2 ? "rev" : ""}">
-    <a class="feat" href="/bai-viet/${f.slug}/">${cover(id, f.slug)}<div class="body"><span class="eyebrow" style="color:${c.color}">Bài nổi bật</span><h3>${esc(f.title)}</h3><p>${esc(f.excerpt)}</p></div></a>
+    <a class="feat" href="/bai-viet/${f.slug}/">${cover(id, f.slug, true, null, f)}<div class="body"><span class="eyebrow" style="color:${c.color}">Bài nổi bật</span><h3>${esc(f.title)}</h3><p>${esc(f.excerpt)}</p></div></a>
     <div class="list">${rest.slice(0, 5).map((a, k) => `<a href="/bai-viet/${a.slug}/"><span class="n" style="background:${c.color}">${String(k + 2).padStart(2, "0")}</span><div><b>${esc(a.title)}</b><span>${a.minutes} phút đọc · ${esc(a.level || "Cơ bản")}</span></div></a>`).join("")}</div>
   </div></div></section>`;
 }

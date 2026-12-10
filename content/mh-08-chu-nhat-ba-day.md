@@ -5,6 +5,7 @@ order: 8
 level: Cơ bản
 date: 2026-12-07
 excerpt: Giá đi ngang trong một chiếc hộp hoặc thử một vùng hỗ trợ ba lần. Đáy chữ nhật có gần 2.000 mẫu trên cổ phiếu Việt Nam với tỷ lệ chạm mục tiêu đầy đủ khoảng 80%.
+thumb: rect
 keywords: [hinh chu nhat, rectangle, ba day, triple bottom, ba day cao dan, nen gia, sideway]
 ---
 

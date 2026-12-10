@@ -5,6 +5,7 @@ order: 7
 level: Trung cấp
 date: 2026-12-07
 excerpt: Mẫu tiếp diễn ngắn hạn sau một cột cờ dốc. Trên cổ phiếu Việt Nam, cờ tăng có tỷ lệ thất bại khoảng 25% - cao hơn nhiều mẫu khác. Vì sao chọn lọc kỹ quan trọng hơn bản thân mẫu hình.
+thumb: flag
 keywords: [co tang, co giam, co duoi nheo, pennant, flag, high tight flag, cot co]
 ---
 

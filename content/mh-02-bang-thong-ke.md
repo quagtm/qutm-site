@@ -5,6 +5,7 @@ order: 2
 level: Trung cấp
 date: 2026-12-07
 excerpt: Tỷ lệ đạt mục tiêu và tỷ lệ thất bại của 63 mẫu hình giá, đo trên dữ liệu cổ phiếu Việt Nam. Bảng tra nhanh để biết mẫu nào đáng theo dõi, mẫu nào chỉ nên dùng để cảnh báo rủi ro.
+thumb: table
 keywords: [thong ke mau hinh, bulkowski viet nam, ty le thanh cong, mau hinh gia, xac suat]
 ---
 

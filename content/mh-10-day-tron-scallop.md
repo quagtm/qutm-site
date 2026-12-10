@@ -5,6 +5,7 @@ order: 10
 level: Trung cấp
 date: 2026-12-07
 excerpt: Đáy tròn trên biểu đồ tuần có tỷ lệ thất bại chỉ khoảng 2,8% - thấp nhất trong các mẫu đảo chiều tăng trên cổ phiếu Việt Nam. Cách nhận diện đường cong chuẩn và mẫu Scallop hình chữ J.
+thumb: round
 keywords: [day tron, rounding bottom, dinh tron, chao up, scallop, chu j, bat]
 ---
 
