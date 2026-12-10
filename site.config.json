@@ -48,6 +48,14 @@
       "color": "#6B5A4D"
     },
     {
+      "id": "phan-tich-doanh-nghiep",
+      "name": "Phân tích doanh nghiệp",
+      "short": "Phân tích DN",
+      "navLabel": "Phân tích DN",
+      "desc": "Phân tích chuyên sâu từng cổ phiếu: luận điểm đầu tư, định giá và rủi ro.",
+      "color": "#a0612b"
+    },
+    {
       "id": "nhap-mon",
       "name": "Nhập môn",
       "short": "Nhập môn",

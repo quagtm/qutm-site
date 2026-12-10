@@ -282,3 +282,4 @@ footer.site{background:#1f1d1b;color:#b5a596;padding:52px 0 28px;font-size:14px}
 .strip .wrap{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .toc.series a.cur{color:var(--orange);font-weight:700}
 @media (max-width:980px){.art-wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1420px){.menu,.nav-right .btn{display:none}.burger{display:block}}

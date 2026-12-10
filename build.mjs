@@ -35,6 +35,10 @@ function cover(cat, seed, label = true, date = null) {
       g += `<rect x="${x - 8}" y="${Math.min(o, cl)}" width="16" height="${Math.max(3, Math.abs(cl - o))}" rx="2" fill="${up ? "#fff" : "rgba(255,255,255,.35)"}"/>`;
       y = Math.max(80, Math.min(270, cl));
     }
+  } else if (cat === "phan-tich-doanh-nghiep") {
+    const hs = [60, 85, 95, 110, 170, 230];
+    hs.forEach((h, i) => { g += `<rect x="${90 + i * 80}" y="${290 - h - r() * 10}" width="50" height="${h}" rx="4" fill="#fff" fill-opacity="${0.35 + i * 0.12}"/>`; });
+    g += `<polyline points="80,250 560,50" stroke="#fff" stroke-width="3" stroke-dasharray="10 8" fill="none"/>`;
   } else if (cat === "mau-hinh-gia") {
     const lift = r() * 20;
     g += `<polyline points="40,290 110,170 150,95" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`;
@@ -94,7 +98,7 @@ function layout({ title, desc, body, active = "", canonical = "/" }) {
 <header class="site"><div class="wrap nav">
   <a href="/" class="logo">${esc(cfg.name)}<span>.</span><small>${esc(cfg.brand)}</small></a>
   <ul class="menu">
-    ${cfg.categories.filter(c => c.nav !== false).map(c => `<li><a href="/kien-thuc/${c.id}/" class="${active === c.id || CATS[active]?.parent === c.id ? "active" : ""}">${c.id === "quan-tri-von" ? "Quản trị vốn" : esc(c.name)}</a>${drop(c.id)}</li>`).join("")}
+    ${cfg.categories.filter(c => c.nav !== false).map(c => `<li><a href="/kien-thuc/${c.id}/" class="${active === c.id || CATS[active]?.parent === c.id ? "active" : ""}">${c.id === "quan-tri-von" ? "Quản trị vốn" : esc(c.navLabel || c.name)}</a>${drop(c.id)}</li>`).join("")}
     <li><a href="/#diem-tin-sang">Điểm Tin Sáng</a></li>
     <li><a href="/#ctv">CTV</a></li>
     <li><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ PTKT</a></li>
