@@ -148,6 +148,8 @@ ${body}
 </div></footer>
 <div class="sov" data-sov><div class="box"><input placeholder="Tìm bài: RSI, P/E, Fibonacci..." data-sq><div class="res" data-sres></div></div></div>
 <script src="/app.js" defer></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body></html>`;
 }
 
