@@ -297,3 +297,11 @@ footer.site{background:#1f1d1b;color:#b5a596;padding:52px 0 28px;font-size:14px}
 .mc-foot{display:flex;justify-content:space-between;font-size:12.5px;color:#E7D4C2;margin-top:8px}
 .mc-note{font-size:11.5px;color:#b5a596;margin-top:6px}
 @media (max-width:980px){.phead-grid{grid-template-columns:minmax(0,1fr);gap:24px}}
+.prose a.btn{text-decoration:none}
+.prose a.btn-primary,.prose a.btn-primary:hover{color:#fff}
+.prose a.btn-outline{color:var(--ink)}
+.prose a.btn-outline:hover{color:var(--orange)}
+.end-cta .btn-primary{background:#8f5626;box-shadow:0 4px 14px rgba(143,86,38,.3)}
+.end-cta .btn-primary:hover{background:#B87333}
+.prose blockquote strong,.prose blockquote strong a{color:#8f5626;font-weight:800}
+.prose blockquote strong a{text-decoration:underline;text-underline-offset:3px}
