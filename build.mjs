@@ -121,7 +121,6 @@ function layout({ title, desc, body, active = "", canonical = "/" }) {
   <a href="/" class="logo">${esc(cfg.name)}<span>.</span><small>${esc(cfg.brand)}</small></a>
   <ul class="menu">
     ${cfg.categories.filter(c => c.nav !== false).map(c => `<li><a href="/kien-thuc/${c.id}/" class="${active === c.id || CATS[active]?.parent === c.id ? "active" : ""}">${c.id === "quan-tri-von" ? "Quản trị vốn" : esc(c.navLabel || c.name)}</a>${drop(c.id)}</li>`).join("")}
-    <li><a href="/#diem-tin-sang">Điểm Tin Sáng</a></li>
     <li><a href="/#ctv">CTV</a></li>
     <li><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ PTKT</a></li>
     <li><a href="/#lien-he">Liên hệ</a></li>
@@ -135,14 +134,14 @@ function layout({ title, desc, body, active = "", canonical = "/" }) {
 <nav class="mnav" data-mnav>
   <a href="/kien-thuc/">Tất cả kiến thức</a>
   ${cfg.categories.map(c => `<a href="/kien-thuc/${c.id}/">${esc(c.name)}</a>`).join("")}
-  <a href="/#diem-tin-sang">Điểm Tin Sáng</a><a href="/#ctv">Cộng tác viên</a><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ PTKT</a><a href="/#lien-he">Liên hệ</a><a href="${openAcc}"${ext(openAcc)}>Mở tài khoản</a>
+  <a href="/#ctv">Cộng tác viên</a><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ PTKT</a><a href="/#lien-he">Liên hệ</a><a href="${openAcc}"${ext(openAcc)}>Mở tài khoản</a>
 </nav></header>
 ${body}
 <footer class="site"><div class="wrap">
   <div class="fgrid">
     <div><a href="/" class="logo">${esc(cfg.name)}<span>.</span></a><p style="margin-top:12px">${esc(cfg.tagline)}. Chia sẻ phân tích kỹ thuật, phân tích cơ bản và kinh nghiệm quản trị danh mục cho nhà đầu tư cá nhân.</p></div>
     <div><h5>Kiến thức</h5>${cfg.categories.map(c => `<a href="/kien-thuc/${c.id}/">${esc(c.name)}</a>`).join("")}</div>
-    <div><h5>Dịch vụ</h5><a href="${openAcc}"${ext(openAcc)}>Mở tài khoản</a><a href="/#lien-he">Review danh mục</a><a href="/#ctv">Cộng tác viên</a><a href="/#diem-tin-sang">Điểm Tin Sáng</a><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ phân tích kỹ thuật</a></div>
+    <div><h5>Dịch vụ</h5><a href="${openAcc}"${ext(openAcc)}>Mở tài khoản</a><a href="/#lien-he">Review danh mục</a><a href="/#ctv">Cộng tác viên</a><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ phân tích kỹ thuật</a></div>
     <div><h5>Kết nối</h5><a href="tel:${cfg.phone.replace(/\s/g, "")}">${esc(cfg.phone)}</a><a href="tel:${cfg.phone2.replace(/\s/g, "")}">${esc(cfg.phone2)}</a><a href="${cfg.zalo}"${ext(cfg.zalo)}>Zalo</a><a href="${cfg.youtube}"${ext(cfg.youtube)}>YouTube</a><a href="${cfg.facebookPage}"${ext(cfg.facebookPage)}>Fanpage</a><a href="${cfg.facebook}"${ext(cfg.facebook)}>Facebook</a><a href="${cfg.tiktok}"${ext(cfg.tiktok)}>TikTok</a></div>
   </div>
   <div class="disc">Nội dung trên website mang tính chia sẻ kiến thức, không phải khuyến nghị hay lời mời mua bán chứng khoán. Đầu tư chứng khoán có rủi ro, nhà đầu tư tự chịu trách nhiệm với quyết định của mình. &copy; ${new Date().getFullYear()} ${esc(cfg.name)} - ${esc(cfg.brand)}.</div>
@@ -238,14 +237,7 @@ ${cfg.categories.map((c, i) => catBlock(c.id, i) + (c.id === "phan-tich-co-ban" 
   <div><span class="eyebrow">Công cụ miễn phí</span><h3 style="margin-top:6px">Công cụ phân tích kỹ thuật chứng khoán Việt Nam</h3><p>Tra cứu biểu đồ, chỉ báo và tín hiệu kỹ thuật cho cổ phiếu trên HOSE, HNX, UPCoM.</p></div>
   <a href="${cfg.toolUrl}"${ext(cfg.toolUrl)} class="btn btn-primary">Mở công cụ PTKT</a>
 </div></div></section>
-<section id="diem-tin-sang" class="yt"><div class="wrap yt-grid">
-  <div>
-    <div class="sec-title" style="margin-bottom:10px"><div><span class="eyebrow">${esc(cfg.brand)} trên YouTube</span><h2>Điểm Tin Sáng - thị trường gói gọn trước giờ mở cửa</h2><p>Mỗi sáng một video ngắn: diễn biến thế giới, tin trong nước và góc nhìn cho phiên hôm nay.</p></div></div>
-    <ul><li><b>CN</b>Tổng kết danh mục tuần và chiến lược tuần tới</li><li><b>T2</b>Sửa những quan niệm sai về đầu tư</li><li><b>T4</b>Review danh mục giữa tuần</li><li><b>T5</b>Cho tôi hỏi thật - nhìn lại thói quen đầu tư</li></ul>
-    <a href="${cfg.youtube}"${ext(cfg.youtube)} class="btn btn-primary">Xem kênh YouTube</a>
-  </div>
-  <a class="yt-box" href="${cfg.youtube}"${ext(cfg.youtube)}><span class="tag">MỖI SÁNG</span><div><h3>Điểm Tin Sáng</h3><small>${esc(cfg.brand)}</small></div></a>
-</div></section>
+
 <section id="ctv" class="bg-soft"><div class="wrap">
   <div class="sec-title"><div><span class="eyebrow">Chương trình cộng tác viên</span><h2>Giới thiệu khách hàng, nhận hoa hồng hằng tháng</h2><p>Phù hợp với người có sẵn mạng lưới: nhân viên ngân hàng, bảo hiểm, bất động sản, người làm nội dung tài chính.</p></div></div>
   <div class="steps">
@@ -304,11 +296,11 @@ function miniChart(t) {
   const x = i => P + i * (W - 2 * P) / (cl.length - 1), y = v => P + (mx - v) * (H - 2 * P) / (mx - mn || 1);
   const pts = cl.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
   const last = cl[cl.length - 1], first = cl[0], chg = (last / first - 1) * 100;
-  const up = chg >= 0, col = up ? "#3fa66b" : "#e05a4f";
+  const col = "#3fa66b";
   const fmt = v => Math.round(v).toLocaleString("vi-VN");
   return `<div class="mini-chart">
   <div class="mc-head"><b>${esc(t)}</b><span>HOSE</span></div>
-  <div class="mc-price">${fmt(last)}<small style="color:${col}">${up ? "+" : ""}${chg.toFixed(1).replace(".", ",")}%</small></div>
+  <div class="mc-price">${fmt(last)}</div>
   <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Biểu đồ giá ${esc(t)}"><defs><linearGradient id="mcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
   <polygon points="${P},${H} ${pts} ${W - P},${H}" fill="url(#mcg)"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
   <div class="mc-foot"><span>Cao nhất ${fmt(mx)}</span><span>Thấp nhất ${fmt(mn)}</span></div>
