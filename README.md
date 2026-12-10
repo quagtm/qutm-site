@@ -1,4 +1,4 @@
-# Website chứng khoán Quang W
+# Website chứng khoán QuangWdautu
 
 Website kiến thức chứng khoán (PTKT, PTCB, nhập môn, quản trị vốn).
 

@@ -257,7 +257,7 @@ ${cfg.categories.map((c, i) => catBlock(c.id, i) + (c.id === "phan-tich-co-ban" 
     <a class="ct" href="tel:${cfg.phone2.replace(/\s/g, "")}"><small>Hotline 2</small><div>${esc(cfg.phone2)}</div></a>
     <a class="ct hl" href="${openAcc}"${ext(openAcc)}><small>Mở tài khoản online</small><div>Mở ngay</div></a>
     <a class="ct" href="${cfg.zalo}"${ext(cfg.zalo)}><small>Zalo</small><div>Nhắn tin ngay</div></a>
-    <a class="ct" href="${cfg.facebookPage}"${ext(cfg.facebookPage)}><small>Fanpage</small><div>Quang W</div></a>
+    <a class="ct" href="${cfg.facebookPage}"${ext(cfg.facebookPage)}><small>Fanpage</small><div>${esc(cfg.name)}</div></a>
     <a class="ct" href="${cfg.facebook}"${ext(cfg.facebook)}><small>Facebook cá nhân</small><div>${esc(cfg.facebookName)}</div></a>
     <a class="ct" href="${cfg.youtube}"${ext(cfg.youtube)}><small>YouTube</small><div>${esc(cfg.youtubeHandle)}</div></a>
     <a class="ct" href="${cfg.tiktok}"${ext(cfg.tiktok)}><small>TikTok</small><div>${esc(cfg.tiktokHandle)}</div></a>
