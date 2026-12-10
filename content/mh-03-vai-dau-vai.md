@@ -111,6 +111,63 @@ Từ đỉnh đầu 24,2 xuống đáy 7,9, cổ phiếu mất khoảng **2/3 gi
 3. **Nhịp hồi sau phá vỡ thường yếu.** Các nhịp hồi tháng 5-6/2022 và tháng 8/2022 chỉ lên quanh vùng 12-13, không quay lại được đường cổ cũ. Đường cổ đã chuyển thành kháng cự.
 4. **Bối cảnh ngành và thị trường khuếch đại mẫu hình.** Khi cả nhóm chứng khoán cùng tạo đỉnh và thanh khoản thị trường suy giảm, vai đầu vai đỉnh ở cổ phiếu đầu ngành có độ tin cậy cao hơn hẳn so với một mẫu hình xuất hiện riêng lẻ.
 
+## Ví dụ thực tế: STB và vai đầu vai đáy tháng 11/2022
+
+Mẫu hình đối xứng, **vai đầu vai đáy (vai đầu vai ngược)**, có một ví dụ rõ ràng ở cổ phiếu **STB** (Ngân hàng Sài Gòn Thương Tín, sàn HOSE) cuối năm 2022. Đây là giai đoạn thị trường bán tháo mạnh trong tháng 10 và đầu tháng 11/2022, trước khi tạo đáy vào giữa tháng 11.
+
+<figure>
+<svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, sans-serif" font-size="12">
+<line x1="56" x2="740" y1="316.0" y2="316.0" stroke="#E7D4C2"/><text x="48" y="320.0" text-anchor="end" fill="#6B5A4D">12</text>
+<line x1="56" x2="740" y1="243.0" y2="243.0" stroke="#E7D4C2"/><text x="48" y="247.0" text-anchor="end" fill="#6B5A4D">16</text>
+<line x1="56" x2="740" y1="170.0" y2="170.0" stroke="#E7D4C2"/><text x="48" y="174.0" text-anchor="end" fill="#6B5A4D">20</text>
+<line x1="56" x2="740" y1="97.0" y2="97.0" stroke="#E7D4C2"/><text x="48" y="101.0" text-anchor="end" fill="#6B5A4D">24</text>
+<line x1="56" x2="740" y1="24.0" y2="24.0" stroke="#E7D4C2"/><text x="48" y="28.0" text-anchor="end" fill="#6B5A4D">28</text>
+<text x="117.6" y="342" text-anchor="middle" fill="#6B5A4D">T9/22</text>
+<text x="240.9" y="342" text-anchor="middle" fill="#6B5A4D">T10</text>
+<text x="364.1" y="342" text-anchor="middle" fill="#6B5A4D">T11</text>
+<text x="487.4" y="342" text-anchor="middle" fill="#6B5A4D">T12</text>
+<text x="610.6" y="342" text-anchor="middle" fill="#6B5A4D">T1/23</text>
+<text x="733.8" y="342" text-anchor="middle" fill="#6B5A4D">T2</text>
+<polygon points="271.7,182.8 287.7,246.6 308.6,193.7 348.1,279.5 388.8,217.5 422.0,261.2 438.1,232.0" fill="#2f855a" fill-opacity=".14"/>
+<line x1="259.4" y1="179.1" x2="456.5" y2="237.5" stroke="#2f855a" stroke-width="2" stroke-dasharray="7 5"/>
+<polyline points="56.0,73.3 59.1,72.7 62.2,70.5 65.2,65.3 68.3,69.4 71.4,67.9 74.5,65.9 77.6,69.4 80.6,64.6 83.7,62.2 86.8,59.3 89.9,66.2 93.0,60.5 96.5,64.0 100.0,67.7 103.5,60.9 107.1,63.5 110.6,72.2 114.1,62.9 117.6,69.6 120.7,66.0 123.8,71.1 126.9,73.1 129.9,79.8 133.0,82.9 136.1,78.9 139.2,85.6 142.3,82.4 145.8,83.7 149.3,81.1 152.8,81.3 156.4,74.5 159.9,72.6 163.4,66.1 166.9,67.8 170.0,69.9 173.1,70.8 176.2,74.6 179.2,75.1 182.3,79.7 185.4,83.9 188.5,78.4 191.6,86.0 195.1,81.0 198.6,82.9 202.1,84.6 205.7,89.1 209.2,90.3 212.7,89.9 216.2,87.9 219.3,98.5 222.4,97.3 225.5,107.2 228.5,108.7 231.6,119.4 234.7,124.4 238.4,123.6 242.1,128.3 245.8,140.1 249.5,141.7 253.2,142.6 256.9,142.4 260.6,150.2 264.3,149.2 268.0,158.2 271.7,160.9 275.0,174.9 278.2,180.5 281.5,191.9 284.6,217.2 287.7,246.6 291.4,242.8 295.1,238.7 298.8,231.4 302.5,224.8 305.6,205.6 308.6,193.7 313.0,209.1 317.3,228.4 320.5,237.7 323.7,243.3 326.9,250.9 330.1,257.6 333.3,261.2 337.0,263.9 340.7,272.4 344.4,274.6 348.1,279.5 351.4,270.7 354.7,263.3 357.9,252.1 362.1,244.4 366.2,242.6 370.3,233.9 373.4,230.1 376.4,231.2 379.5,226.3 382.6,225.1 385.7,221.9 388.8,217.5 392.9,222.5 397.0,232.3 401.1,243.0 404.2,246.2 407.2,244.0 410.3,250.5 413.4,250.3 417.7,256.5 422.0,261.2 425.3,254.0 428.6,250.6 431.9,246.6 435.0,242.2 438.1,232.0 441.1,223.0 444.2,223.3 447.3,217.5 450.4,210.1 454.1,203.6 457.8,202.8 461.5,198.7 465.2,196.1 468.9,188.2 471.9,187.1 475.0,178.4 478.1,176.8 481.2,169.1 484.3,166.6 487.4,160.9 491.5,155.2 495.6,144.5 499.7,142.6 502.8,149.6 505.8,155.6 508.9,159.9 512.0,170.0 515.7,163.7 519.4,154.9 523.1,138.8 526.8,130.4 530.5,124.4 533.6,125.9 536.6,125.6 539.7,119.3 542.8,116.3 545.9,122.8 549.0,118.9 553.1,120.6 557.2,127.4 561.3,137.1 564.4,131.9 567.5,129.4 570.5,128.3 573.6,124.7 576.7,111.2 579.8,111.6 582.9,117.0 585.9,115.0 589.0,122.2 592.1,119.3 595.2,124.3 598.3,128.0 602.4,128.8 606.5,128.8 610.6,124.4 613.7,118.8 616.8,121.9 619.8,116.9 622.9,110.1 626.0,103.6 629.1,102.7 632.2,102.7 635.2,97.0 638.3,90.3 641.4,95.6 644.5,95.3 647.6,90.4 650.6,86.2 653.7,88.1 656.8,84.6 659.9,78.8 663.4,78.6 666.9,74.8 670.5,78.1 674.0,74.0 677.5,66.6 681.0,64.0 684.5,67.8 687.6,63.3 690.7,60.2 693.8,58.6 696.9,61.0 699.9,59.5 703.0,57.0 706.1,43.8 709.2,45.9 712.3,42.9 715.4,39.1 718.4,49.5 721.5,41.6 724.6,42.7 727.7,39.1 730.8,43.3 733.8,40.4" fill="none" stroke="#2C2A28" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="438.1" x2="721.5" y1="195.0" y2="195.0" stroke="#2f855a" stroke-width="1.5" stroke-dasharray="4 4"/><text x="721.5" y="211.0" text-anchor="end" fill="#2f855a" font-weight="700">Mục tiêu 0,5x ≈ 18,6</text>
+<line x1="438.1" x2="721.5" y1="158.0" y2="158.0" stroke="#2f855a" stroke-width="1.5" stroke-dasharray="4 4"/><text x="721.5" y="174.0" text-anchor="end" fill="#2f855a" font-weight="700">Mục tiêu 1x ≈ 20,7</text>
+<text x="287.7" y="266.6" text-anchor="middle" fill="#8f5626" font-weight="800">Vai trái</text>
+<text x="348.1" y="299.5" text-anchor="middle" fill="#8f5626" font-weight="800">Đầu</text>
+<text x="422.0" y="281.2" text-anchor="middle" fill="#8f5626" font-weight="800">Vai phải</text>
+<circle cx="438.1" cy="232.0" r="6" fill="none" stroke="#2f855a" stroke-width="2.5"/><text x="450.1" y="236.0" fill="#2f855a" font-weight="700">Vượt đường cổ</text>
+<text x="255.7" y="198.0" text-anchor="middle" fill="#2f855a" font-weight="700">Đường cổ</text>
+</svg>
+<figcaption>STB khung ngày, 08/2022 - 01/2023 (giá điều chỉnh, nghìn đồng). Biểu đồ vẽ lại xấp xỉ từ biểu đồ ngày để minh họa mẫu hình.</figcaption>
+</figure>
+
+**Diễn biến mẫu hình:**
+
+| Bộ phận | Thời điểm | Vùng giá (điều chỉnh) |
+|---|---|---|
+| Vai trái | Giữa tháng 10/2022 | khoảng 15,8 |
+| Đỉnh hồi thứ nhất của đường cổ | Khoảng 17/10/2022 | khoảng 18,7 |
+| Đầu | Cuối tháng 10/2022 | khoảng 14 |
+| Đỉnh hồi thứ hai của đường cổ | Đầu tháng 11/2022 | khoảng 17,4 |
+| Vai phải | Giữa tháng 11/2022 | khoảng 15 |
+| Vượt đường cổ | Khoảng 17-18/11/2022 | khoảng 16,6 |
+
+Điểm đặc biệt là **đường cổ dốc xuống**: các đỉnh hồi thấp dần, nên cú vượt đường cổ xảy ra ở mức giá thấp hơn nhiều so với đường nằm ngang. Đây là biến thể vẫn hợp lệ và thường xuất hiện khi mẫu hình hình thành ngay trong một xu hướng giảm mạnh.
+
+**Đo mục tiêu:** khoảng cách từ đầu (14) lên đường cổ ngay phía trên (khoảng 18,1) là khoảng **4,1**. Chiếu từ điểm phá vỡ khoảng 16,6:
+
+- Mốc 0,5x khoảng **18,6**: đạt trong khoảng hai tuần, đầu tháng 12/2022.
+- Mốc 1x khoảng **20,7**: đạt ngay trong tháng 12/2022.
+- Thực tế giá tiếp tục tăng lên khoảng **22,5 giữa tháng 12** và khoảng **27 cuối tháng 1/2023**, tức tăng hơn 60% từ điểm vượt đường cổ, vượt xa mục tiêu đầy đủ.
+
+**Những bài học từ ví dụ STB:**
+
+1. **Vai phải cao hơn đầu là dấu hiệu lực bán đã cạn.** Nhịp giảm giữa tháng 11 không thủng được đáy cuối tháng 10, trong khi thị trường chung vẫn còn hoảng loạn.
+2. **Tỷ lệ lợi nhuận trên rủi ro rất hấp dẫn.** Mua khi vượt đường cổ khoảng 16,6, cắt lỗ dưới vai phải khoảng 15 (rủi ro khoảng 10%), mục tiêu 1x khoảng 20,7 (lợi nhuận khoảng 25%), tỷ lệ khoảng 1:2,5.
+3. **Mục tiêu là mức tối thiểu, không phải điểm bán bắt buộc.** Khi mẫu đáy xuất hiện ở đáy chu kỳ của cả thị trường, giá có thể đi xa hơn nhiều so với chiều cao mẫu. Chốt lời một phần ở mốc mục tiêu, phần còn lại nên giữ theo xu hướng (ví dụ theo đường MA20 hoặc MA50).
+4. **Bối cảnh quyết định độ tin cậy.** Vai đầu vai đáy hình thành sau một đợt bán tháo diện rộng, khi định giá đã rất thấp, có xác suất thành công cao hơn hẳn so với một mẫu hình xuất hiện giữa vùng đi ngang.
+
 ## Áp dụng thực tế
 
 1. **Chờ đóng cửa qua đường cổ.** Không mua ở vai phải chỉ vì "đoán" mẫu sẽ hoàn thành.
