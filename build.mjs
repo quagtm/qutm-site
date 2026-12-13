@@ -122,7 +122,7 @@ function layout({ title, desc, body, active = "", canonical = "/" }) {
   <ul class="menu">
     ${cfg.categories.filter(c => c.nav !== false).map(c => `<li><a href="/kien-thuc/${c.id}/" class="${active === c.id || CATS[active]?.parent === c.id ? "active" : ""}">${c.id === "quan-tri-von" ? "Quản trị vốn" : esc(c.navLabel || c.name)}</a>${drop(c.id)}</li>`).join("")}
     <li><a href="/#ctv">CTV</a></li>
-    <li><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ PTKT</a></li>
+    <li><a href="/bao-cao-ptkt/" class="${active === "bao-cao" ? "active" : ""}">Báo cáo PTKT</a><div class="drop"><a href="/bao-cao-ptkt/#VNINDEX">Báo cáo VN-Index</a><a href="/bao-cao-ptkt/#VN30">Báo cáo VN30</a><a href="/bao-cao-ptkt/#VN100">Báo cáo VN100</a><a class="all" href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Mở công cụ PTKT</a></div></li>
     <li><a href="/#lien-he">Liên hệ</a></li>
   </ul>
   <div class="nav-right">
@@ -134,7 +134,7 @@ function layout({ title, desc, body, active = "", canonical = "/" }) {
 <nav class="mnav" data-mnav>
   <a href="/kien-thuc/">Tất cả kiến thức</a>
   ${cfg.categories.map(c => `<a href="/kien-thuc/${c.id}/">${esc(c.name)}</a>`).join("")}
-  <a href="/#ctv">Cộng tác viên</a><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ PTKT</a><a href="/#lien-he">Liên hệ</a><a href="${openAcc}"${ext(openAcc)}>Mở tài khoản</a>
+  <a href="/bao-cao-ptkt/">Báo cáo PTKT</a><a href="/#ctv">Cộng tác viên</a><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ PTKT</a><a href="/#lien-he">Liên hệ</a><a href="${openAcc}"${ext(openAcc)}>Mở tài khoản</a>
 </nav></header>
 ${body}
 <footer class="site"><div class="wrap">
@@ -236,8 +236,8 @@ ${cfg.categories.map((c, i) => catBlock(c.id, i) + (c.id === "phan-tich-co-ban" 
   <div class="cards">${articles.slice(0, 6).map(card).join("")}</div>
 </div></section>
 <section class="bg-soft"><div class="wrap"><div class="cta-bar" style="background:linear-gradient(135deg,#2C2A28,#6B5A4D)">
-  <div><span class="eyebrow">Công cụ miễn phí</span><h3 style="margin-top:6px">Công cụ phân tích kỹ thuật chứng khoán Việt Nam</h3><p>Tra cứu biểu đồ, chỉ báo và tín hiệu kỹ thuật cho cổ phiếu trên HOSE, HNX, UPCoM.</p></div>
-  <a href="${cfg.toolUrl}"${ext(cfg.toolUrl)} class="btn btn-primary">Mở công cụ PTKT</a>
+  <div><span class="eyebrow">Cập nhật sau mỗi phiên</span><h3 style="margin-top:6px">Báo cáo phân tích kỹ thuật VN-Index, VN30, VN100</h3><p>Điểm sức mạnh kỹ thuật, kịch bản thị trường, dòng tiền, Smart Money và tín hiệu mua/bán trong phiên.</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/bao-cao-ptkt/" class="btn btn-primary">Xem báo cáo hôm nay</a><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)} class="btn btn-ghost">Mở công cụ PTKT</a></div>
 </div></div></section>
 
 <section id="ctv" class="bg-soft"><div class="wrap">
@@ -340,8 +340,30 @@ ${related.length ? `<section class="bg-soft"><div class="wrap"><div class="sec-t
 }
 
 /* ---------- 404, search index, sitemap ---------- */
+
+// ---- Báo cáo PTKT (dữ liệu từ vnstock-analyzer) ----
+const PTKT_LIVE = cfg.ptktDataUrl || "https://raw.githubusercontent.com/quagtm/vnstock-analyzer/gh-pages/public/data.json";
+{
+  let snap = null;
+  try { const r = await fetch(PTKT_LIVE, { signal: AbortSignal.timeout(15000) }); if (r.ok) snap = await r.json(); } catch (e) {}
+  if (!snap) snap = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "ptkt-snapshot.json"), "utf8"));
+  if (snap.__global__) delete snap.__global__.raw_stocks;
+  write("ptkt-data.json", JSON.stringify(snap));
+  fs.mkdirSync(path.join(OUT, "vendor"), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, "node_modules", "marked", "marked.min.js"), path.join(OUT, "vendor", "marked.min.js"));
+}
+write("bao-cao-ptkt/index.html", layout({ title: `Báo cáo phân tích kỹ thuật VN-Index hôm nay | ${cfg.name}`, desc: "Báo cáo phân tích kỹ thuật VN-Index, VN30, VN100 cập nhật sau mỗi phiên: điểm sức mạnh kỹ thuật, kịch bản, dòng tiền, Smart Money, tín hiệu mua bán.", active: "bao-cao", canonical: "/bao-cao-ptkt/", body: `
+<div class="phead"><div class="wrap"><span class="eyebrow">Báo cáo PTKT</span><h1>Báo cáo phân tích kỹ thuật thị trường</h1><p>Tự động cập nhật sau mỗi phiên giao dịch từ công cụ phân tích của ${esc(cfg.brand)}. <b data-date>Đang tải dữ liệu...</b></p></div></div>
+<section class="ptkt" data-ptkt data-live="${PTKT_LIVE}"><div class="wrap">
+  <div class="ptkt-tabs"><button data-idx="VNINDEX">VN-Index</button><button data-idx="VN30">VN30</button><button data-idx="VN100">VN100</button><a class="btn btn-primary btn-sm" href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Mở công cụ PTKT đầy đủ</a></div>
+  <div data-body><div class="ptkt-loading">Đang tải báo cáo...</div></div>
+  <div class="cta-bar" style="margin-top:28px"><div><h3>Cần nhận định riêng cho danh mục của bạn?</h3><p><b class="hl">Nhắn Zalo để được review miễn phí.</b></p></div><a class="btn btn-primary" href="${contactUrl}"${ext(contactUrl)}>Nhắn Zalo</a></div>
+  <p class="muted small" style="margin-top:16px">Báo cáo được tạo tự động theo bộ quy tắc kỹ thuật cố định, chỉ mang tính tham khảo, không phải khuyến nghị mua bán.</p>
+</div></section>
+<script src="/vendor/marked.min.js"></script><script src="/ptkt.js"></script>` }));
+
 write("404.html", layout({ title: "Không tìm thấy trang", desc: "", body: `<div class="phead"><div class="wrap"><h1>Không tìm thấy trang</h1><p>Trang bạn tìm không tồn tại hoặc đã đổi địa chỉ.</p><p style="margin-top:20px"><a class="btn btn-primary" href="/kien-thuc/">Về thư viện kiến thức</a></p></div></div><section></section>` }));
 write("search.json", JSON.stringify(articles.map(a => ({ t: a.title, e: a.excerpt, s: a.slug, c: CATS[a.category].name, k: (a.keywords || []).join(" ") }))));
-write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["/", "/kien-thuc/", ...cfg.categories.map(c => `/kien-thuc/${c.id}/`), ...articles.map(a => `/bai-viet/${a.slug}/`)].map(u => `<url><loc>${cfg.url}${u}</loc></url>`).join("")}</urlset>`);
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["/", "/bao-cao-ptkt/", "/kien-thuc/", ...cfg.categories.map(c => `/kien-thuc/${c.id}/`), ...articles.map(a => `/bai-viet/${a.slug}/`)].map(u => `<url><loc>${cfg.url}${u}</loc></url>`).join("")}</urlset>`);
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${cfg.url}/sitemap.xml\n`);
 console.log(`Built ${articles.length} articles -> public/`);
