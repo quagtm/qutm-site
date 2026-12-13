@@ -31,3 +31,22 @@ Trong `site.config.json`:
 - `stockVideos`: danh sách từng video, ví dụ `[{ "id": "abc123XYZ", "ticker": "FPT", "title": "Phân tích FPT 2026" }]`
 
 Để trống cả hai thì web tự hiện video mới nhất của kênh.
+
+
+## Bản tin PTKT hằng ngày
+
+Mỗi bản tin gồm 2 file:
+
+1. `content/ban-tin-YYYY-MM-DD.md` (ngày là phiên mà bản tin lập chiến lược), frontmatter:
+   `title`, `category: ban-tin-ptkt`, `date` (ngày đăng), `session: Phiên dd/mm/yyyy`, `ticker`, `excerpt`, `keywords`.
+   Nội dung: `## Thị trường phiên ...`, `## Chiến lược phiên ...`, `## Cổ phiếu tâm điểm: MÃ` rồi dòng `<!--card:YYYY-MM-DD-MÃ.json-->`.
+2. `data/ban-tin/YYYY-MM-DD-MÃ.json` cho thẻ phân tích (vẽ bằng `card.mjs`):
+   - `ticker`, `name`, `exchange` (HOSE/HNX/UPCOM), `sector`, `date` (dd/mm/yyyy phiên dữ liệu), `sessions` (số phiên hiển thị, 40-60)
+   - `ohlcv`: `[[dd/mm/yyyy, open, high, low, close, volume], ...]` từ cũ đến mới, giá đồng, tối thiểu 70 phiên
+   - `zones`: `[{type: "supply"|"demand", lo, hi, label, from: "dd/mm/yyyy"}]`
+   - `marks`: `[{date, text, at: "high"|"low"}]` (ví dụ Đỉnh, Đáy, LH, HL), `choch`: `{date, level}`
+   - `sections`: 3 ô `[{title, items: [html]}]` (Cấu trúc SMC, Price action, Đường QW); dùng `<span class="g">` xanh, `<span class="r">` đỏ, `<b>` đậm
+   - `plan`: `{buy, t1, t2, stop, note}`
+   MA20, MA50, đường QW, RSI14, KL TB20, tín hiệu QW, trần/sàn được tính tự động.
+
+`scripts/bt_prepare.py <file SSI>` chuyển dữ liệu giá SSI sang mảng `ohlcv` và in tóm tắt chỉ báo.

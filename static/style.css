@@ -307,62 +307,35 @@ footer.site{background:#1f1d1b;color:#b5a596;padding:52px 0 28px;font-size:14px}
 .prose blockquote strong a{text-decoration:underline;text-underline-offset:3px}
 .art-wrap{padding-left:22px;padding-right:22px}
 @media (max-width:600px){.wrap,.art-wrap{padding-left:18px;padding-right:18px}}
-/* ---- Báo cáo PTKT ---- */
-.ptkt{padding:28px 0 64px}
-.cta-bar b.hl{color:#f0b27a;font-size:17px}
-.ptkt-tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
-.ptkt-tabs button{font:inherit;font-weight:700;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-.ptkt-tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.ptkt-tabs .btn{margin-left:auto}
-.ptkt-loading{padding:60px 0;text-align:center;color:var(--muted)}
-.ptkt-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
-.ptkt-card,.ptkt-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
-.ptkt-box{margin-top:16px}
-.ptkt-box h2{font-size:22px;margin-bottom:10px}
-.ptkt-box h3{font-size:18px;margin-bottom:10px}
-.ptkt-card .lbl{display:block;font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.ptkt-card .big{font-size:34px;font-weight:800;line-height:1.1}
-.chg{font-weight:700;margin:4px 0}
-.up{color:#2e8b57}.down{color:#c0392b}.flat{color:var(--muted)}
-.muted{color:var(--muted)}.small{font-size:13.5px}
-.ptkt-gauge .bar{position:relative;height:10px;border-radius:6px;background:linear-gradient(90deg,#c0392b,#e9d8c6 50%,#2e8b57);margin:14px 0 4px}
-.ptkt-gauge .bar span{position:absolute;top:-5px;width:4px;height:20px;background:var(--navy);border-radius:2px;transform:translateX(-50%)}
-.ptkt-gauge .ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
-.ptkt-gauge .ends em{font-style:normal}
-.ptkt-score{font-size:30px;font-weight:800;margin-top:6px}
-.ptkt-score small{font-size:14px;font-weight:700;margin-left:6px}
-.ptkt-card .split{display:flex;gap:22px;margin:6px 0}
-.ptkt-card .split b{font-size:30px;font-weight:800;display:block;line-height:1.1}
-.ptkt-card .split small{color:var(--muted);font-size:13px}
-.ptkt-svg{width:100%;height:auto}
-.ptkt-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
-.ptkt-legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
-.ptkt-legend i.dash{height:0;border-top:2px dashed;background:none}
-.zones{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
-.zones h4{font-size:14px;margin-bottom:6px}
-.zone{display:inline-block;padding:5px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:14px;margin:0 6px 6px 0}
-.zone small{font-weight:500;color:var(--muted);margin-left:6px}
-.ptkt-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:sticky;top:70px;z-index:5;background:#fff;padding:10px 0}
-.ptkt-pills a{padding:6px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:600}
-.ptkt-pills a:hover{color:var(--orange);border-color:var(--orange)}
-.ptkt-box.prose h3{font-size:18px;margin:18px 0 8px}
-.ptkt-box.prose h3:first-child,.ptkt-box.prose>h2+h3{margin-top:4px}
-.ptkt-box.prose p,.ptkt-box.prose li{font-size:15.5px}
-.ptkt-box.prose code{background:var(--bg);padding:1px 6px;border-radius:5px;font-size:14px}
-.ptkt-box .tbl{overflow-x:auto}
-.ptkt-box table{width:100%;border-collapse:collapse;font-size:14.5px}
-.ptkt-box th,.ptkt-box td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
-.ptkt-box th{background:var(--bg)}
-.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--bg)}
-.tag.up{background:#e3f3ea}.tag.down{background:#f8e3e0}
-.sig-h{margin:14px 0 8px;font-size:15px}
-.sig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.sig{border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:grid;grid-template-columns:1fr auto;gap:0 8px;font-size:14px}
-.sig b{font-size:16px}.sig em{font-style:normal;font-weight:700}
-.sig small{grid-column:1/-1;color:var(--muted)}
-.sig.up{border-left:4px solid #2e8b57}.sig.up em{color:#2e8b57}
-.sig.down{border-left:4px solid #c0392b}.sig.down em{color:#c0392b}
-@media (max-width:860px){.ptkt-top{grid-template-columns:minmax(0,1fr)}.zones{grid-template-columns:1fr}.ptkt-tabs .btn{margin-left:0}.ptkt-pills{position:static}}
-.ptkt-box.prose{max-width:none}
-.ptkt-box .tbl table{min-width:520px}.ptkt-box{min-width:0;overflow-wrap:anywhere}.ptkt-box .tbl{margin:12px 0}
-.ptkt-chart{overflow-x:auto}.ptkt-box.prose>h2{margin-top:0}@media (max-width:600px){.ptkt-chart .ptkt-svg{min-width:680px}}
+/* ---- Bản tin PTKT: thẻ phân tích cổ phiếu ---- */
+.prose figure.bt-card{margin:26px 0;max-width:none;border:0;padding:30px 30px 18px;background:linear-gradient(160deg,#0f1a30 0%,#0b1324 55%,#111c33 100%)}
+.art-wrap.bt-wide{grid-template-columns:minmax(0,1fr)}.bt-wide aside{display:none}.bt-wide .prose{max-width:1000px;margin:0 auto;width:100%}
+.bt-card{background:linear-gradient(160deg,#0f1a30 0%,#0b1324 55%,#111c33 100%);color:#e6ecf7;border-radius:18px;padding:30px 30px 18px;font-size:15.5px;line-height:1.6}
+.bt-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.bt-eyebrow{color:#8fb0e8;letter-spacing:3px;text-transform:uppercase;font-weight:700;font-size:13px}
+.bt-tk{font-size:64px;font-weight:800;line-height:1.05;letter-spacing:-1px;color:#eef2fb}
+.bt-co{color:#a9b8d6;font-size:16px;margin-top:4px}
+.bt-px{text-align:right;margin-left:auto}
+.bt-price{font-size:52px;font-weight:800;line-height:1.05;color:#c39bff}
+.bt-chg{font-size:19px;font-weight:700;margin:2px 0 8px}
+.bt-chg.up{color:#b88cff}.bt-chg.dn{color:#ff7a95}
+.bt-sig{display:inline-block;padding:6px 16px;border-radius:7px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;font-size:15px}
+.bt-sig.buy{background:#18a86f;color:#fff}.bt-sig.sell{background:#d43d5d;color:#fff}.bt-sig.watch{background:#3a4d74;color:#fff}
+.bt-vol{color:#8d9cba;font-size:13.5px;margin-top:8px}
+.bt-chart{margin-top:20px;background:#0d1628;border:1px solid #1e2c48;border-radius:14px;padding:12px 10px 4px;overflow-x:auto}
+.bt-svg{width:100%;height:auto;min-width:640px;font-family:inherit}
+.bt-svg .ax{font-size:14px;fill:#7d8cab}.bt-svg .lg{font-size:14px;fill:#c3cde3}
+.bt-svg .zl{font-size:15px;font-weight:600}.bt-svg .mk{font-size:14px;font-weight:700}.bt-svg .tg{font-size:13.5px;font-weight:700}
+.bt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.bt-box{background:#0d1628;border:1px solid #1e2c48;border-radius:14px;padding:16px 20px}
+.bt-box h4{color:#8fb0e8;letter-spacing:2.5px;text-transform:uppercase;font-size:13.5px;margin:0 0 8px}
+.prose .bt-box ul{margin:0;padding-left:18px}
+.prose .bt-box li{margin:0 0 6px;color:#dbe3f2;font-size:15px}
+.bt-box li::marker{color:#4f7fd1}
+.bt-box b,.bt-box strong{color:#fff}
+.bt-box .g{color:#4fe0a8;font-weight:700}.bt-box .r{color:#ff7a95;font-weight:700}.bt-box .y{color:#ffd166;font-weight:700}
+.bt-plan dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}
+.bt-plan dt{color:#a9b8d6}.bt-plan dd{margin:0;font-weight:700;color:#fff}
+.prose .bt-plan p{color:#a9b8d6;font-size:14px;margin:10px 0 0}
+.bt-card figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#7d8cab;font-size:12.5px;margin-top:14px}
+@media (max-width:700px){.prose figure.bt-card,.bt-card{padding:20px 16px 14px;border-radius:14px}.bt-tk{font-size:46px}.bt-price{font-size:38px}.bt-px{text-align:left;margin-left:0}.bt-grid{grid-template-columns:minmax(0,1fr)}}

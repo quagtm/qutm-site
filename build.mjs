@@ -5,6 +5,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
 
+import { renderCard } from "./card.mjs";
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(ROOT, "public");
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
@@ -99,7 +100,7 @@ ${label ? `<span class="lbl">${esc(c.short)}</span>` : ""}${date ? `<span class=
 function layout({ title, desc, body, active = "", canonical = "/" }) {
   const drop = id => {
     const posts = articles.filter(a => a.category === id).slice(0, 7);
-    return `<div class="drop">${posts.map(p => `<a href="/bai-viet/${p.slug}/">${esc(p.title)}</a>`).join("")}${id === "phan-tich-co-ban" ? `<a href="/kien-thuc/phan-tich-co-ban/#video-phan-tich">Video phân tích cổ phiếu</a>` : ""}${cfg.categories.filter(x => x.parent === id).map(x => `<a class="all" href="/kien-thuc/${x.id}/">Chuỗi bài ${esc(x.name)}</a>`).join("")}<a class="all" href="/kien-thuc/${id}/">Xem tất cả</a></div>`;
+    return `<div class="drop">${posts.map(p => `<a href="/bai-viet/${p.slug}/">${esc(p.title)}</a>`).join("")}${id === "phan-tich-co-ban" ? `<a href="/kien-thuc/phan-tich-co-ban/#video-phan-tich">Video phân tích cổ phiếu</a>` : ""}${id === "ban-tin-ptkt" ? `<a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ PTKT</a>` : ""}${cfg.categories.filter(x => x.parent === id).map(x => `<a class="all" href="/kien-thuc/${x.id}/">Chuỗi bài ${esc(x.name)}</a>`).join("")}<a class="all" href="/kien-thuc/${id}/">Xem tất cả</a></div>`;
   };
   return `<!DOCTYPE html>
 <html lang="vi"><head>
@@ -122,7 +123,6 @@ function layout({ title, desc, body, active = "", canonical = "/" }) {
   <ul class="menu">
     ${cfg.categories.filter(c => c.nav !== false).map(c => `<li><a href="/kien-thuc/${c.id}/" class="${active === c.id || CATS[active]?.parent === c.id ? "active" : ""}">${c.id === "quan-tri-von" ? "Quản trị vốn" : esc(c.navLabel || c.name)}</a>${drop(c.id)}</li>`).join("")}
     <li><a href="/#ctv">CTV</a></li>
-    <li><a href="/bao-cao-ptkt/" class="${active === "bao-cao" ? "active" : ""}">Báo cáo PTKT</a><div class="drop"><a href="/bao-cao-ptkt/#VNINDEX">Báo cáo VN-Index</a><a href="/bao-cao-ptkt/#VN30">Báo cáo VN30</a><a href="/bao-cao-ptkt/#VN100">Báo cáo VN100</a><a class="all" href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Mở công cụ PTKT</a></div></li>
     <li><a href="/#lien-he">Liên hệ</a></li>
   </ul>
   <div class="nav-right">
@@ -134,7 +134,7 @@ function layout({ title, desc, body, active = "", canonical = "/" }) {
 <nav class="mnav" data-mnav>
   <a href="/kien-thuc/">Tất cả kiến thức</a>
   ${cfg.categories.map(c => `<a href="/kien-thuc/${c.id}/">${esc(c.name)}</a>`).join("")}
-  <a href="/bao-cao-ptkt/">Báo cáo PTKT</a><a href="/#ctv">Cộng tác viên</a><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ PTKT</a><a href="/#lien-he">Liên hệ</a><a href="${openAcc}"${ext(openAcc)}>Mở tài khoản</a>
+  <a href="/#ctv">Cộng tác viên</a><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Công cụ PTKT</a><a href="/#lien-he">Liên hệ</a><a href="${openAcc}"${ext(openAcc)}>Mở tài khoản</a>
 </nav></header>
 ${body}
 <footer class="site"><div class="wrap">
@@ -153,8 +153,9 @@ ${body}
 </body></html>`;
 }
 
+const btThumb = a => `<svg class="cover" viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="btg-${a.slug}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13213b"/><stop offset="1" stop-color="#0b1324"/></linearGradient></defs><rect width="400" height="210" fill="url(#btg-${a.slug})"/>${(() => { const r = rng(a.slug); let y = 150, s = ""; for (let i = 0; i < 16; i++) { const x = 190 + i * 13, o = y, c = y - (r() - 0.42) * 26; s += `<rect x="${x}" y="${Math.min(o, c)}" width="8" height="${Math.max(3, Math.abs(c - o))}" fill="${c < o ? "#22c58b" : "#ef4766"}" opacity=".85"/>`; y = Math.max(60, Math.min(170, c)); } return s; })()}<text x="24" y="44" fill="#8fb0e8" font-size="14" font-weight="700" letter-spacing="3" font-family="Be Vietnam Pro, sans-serif">BẢN TIN PTKT</text><text x="22" y="118" fill="#eef2fb" font-size="58" font-weight="800" font-family="Be Vietnam Pro, sans-serif">${esc(a.ticker || "VNI")}</text><text x="24" y="178" fill="#c39bff" font-size="20" font-weight="700" font-family="Be Vietnam Pro, sans-serif">${esc(a.session || fmtDate(a.date))}</text></svg>`;
 const card = a => `<a class="card" href="/bai-viet/${a.slug}/" data-cat="${a.category}" data-text="${esc((a.title + " " + a.excerpt).toLowerCase())}">
-${cover(a.category, a.slug, true, a.date, a)}
+${CATS[a.category].daily ? btThumb(a) : cover(a.category, a.slug, true, a.date, a)}
 <div class="body"><div class="meta"><span class="cat" style="color:${CATS[a.category].color}">${esc(CATS[a.category].name)}</span><span>${a.minutes} phút đọc</span></div>
 <h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p></div></a>`;
 
@@ -170,11 +171,11 @@ const articles = fs.readdirSync(path.join(ROOT, "content")).filter(f => f.endsWi
     return `<h${level} id="${id}">${text}</h${level}>`;
   };
   renderer.table = (header, body) => `<div style="overflow-x:auto"><table><thead>${header}</thead><tbody>${body}</tbody></table></div>`;
-  const html = marked.parse(content, { renderer });
+  const html = marked.parse(content, { renderer }).replace(/<!--\s*card:\s*([\w./-]+\.json)\s*-->/g, (_, f) => renderCard(JSON.parse(fs.readFileSync(path.join(ROOT, "data", "ban-tin", path.basename(f)), "utf8"))));
   const words = content.split(/\s+/).length;
   return { ...data, slug: data.slug || f.replace(/\.md$/, ""), html, toc, minutes: Math.max(3, Math.round(words / 220)), order: data.order ?? 99, date: data.date ? new Date(data.date) : new Date() };
 }).sort((a, b) => b.date - a.date || a.order - b.order);
-const byCat = id => articles.filter(a => a.category === id).sort((a, b) => a.order - b.order);
+const byCat = id => articles.filter(a => a.category === id).sort((a, b) => CATS[id].daily ? b.date - a.date : a.order - b.order);
 
 /* ---------- reset out ---------- */
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -230,14 +231,14 @@ const home = `
 <div class="strip"><div class="wrap">
   ${cfg.categories.map(c => `<a href="/kien-thuc/${c.id}/"><b>${esc(c.name)}</b><span>${byCat(c.id).length} bài · ${esc(c.desc.split(",")[0].replace(/\.$/, ""))}</span></a>`).join("")}
 </div></div>
-${cfg.categories.map((c, i) => catBlock(c.id, i) + (c.id === "phan-tich-co-ban" ? videoSection(true) : "")).join("")}
+${cfg.categories.map((c, i) => (c.daily ? "" : catBlock(c.id, i)) + (c.id === "phan-tich-co-ban" ? videoSection(true) : "")).join("")}
 <section class="bg-soft"><div class="wrap">
   <div class="sec-title"><div><span class="eyebrow">Mới cập nhật</span><h2>Bài viết mới nhất</h2></div><a class="more" href="/kien-thuc/">Tất cả bài viết</a></div>
-  <div class="cards">${articles.slice(0, 6).map(card).join("")}</div>
+  <div class="cards">${articles.filter(a => !CATS[a.category].daily).slice(0, 6).map(card).join("")}</div>
 </div></section>
 <section class="bg-soft"><div class="wrap"><div class="cta-bar" style="background:linear-gradient(135deg,#2C2A28,#6B5A4D)">
-  <div><span class="eyebrow">Cập nhật sau mỗi phiên</span><h3 style="margin-top:6px">Báo cáo phân tích kỹ thuật VN-Index, VN30, VN100</h3><p>Điểm sức mạnh kỹ thuật, kịch bản thị trường, dòng tiền, Smart Money và tín hiệu mua/bán trong phiên.</p></div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/bao-cao-ptkt/" class="btn btn-primary">Xem báo cáo hôm nay</a><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)} class="btn btn-ghost">Mở công cụ PTKT</a></div>
+  ${(() => { const b = byCat("ban-tin-ptkt")[0]; return b ? `<div><span class="eyebrow">Bản tin PTKT mới nhất · ${fmtDate(b.date)}</span><h3 style="margin-top:6px">${esc(b.title)}</h3><p>${esc(b.excerpt)}</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/bai-viet/${b.slug}/" class="btn btn-primary">Đọc bản tin</a><a href="/kien-thuc/ban-tin-ptkt/" class="btn btn-ghost">Các bản tin trước</a></div>` : `<div><span class="eyebrow">Công cụ miễn phí</span><h3 style="margin-top:6px">Công cụ phân tích kỹ thuật chứng khoán Việt Nam</h3></div><a href="${cfg.toolUrl}"${ext(cfg.toolUrl)} class="btn btn-primary">Mở công cụ PTKT</a>`; })()}
 </div></div></section>
 
 <section id="ctv" class="bg-soft"><div class="wrap">
@@ -323,7 +324,7 @@ for (const a of articles) {
   <div class="phead-top">${a.logo ? `<span class="co-logo"><img src="${esc(a.logo)}" alt="Logo ${esc(a.ticker || "")}"></span>` : ""}<span class="pill" style="background:${c.color}">${esc(c.name)}${c.series ? ` · Bài ${idx + 1}/${sameCat.length}` : ""}</span>${a.ticker ? `<span class="pill tk-pill">${esc(a.ticker)}</span>` : ""}</div>
   <h1 style="margin-top:12px">${esc(a.title)}</h1><p>${esc(a.excerpt)}</p>
 </div>${mini}</div></div>
-<div class="wrap art-wrap">
+<div class="wrap art-wrap${c.daily ? " bt-wide" : ""}">
   <article class="prose">${a.html}
     <div class="end-cta"><div><h4>${next ? "Bài tiếp theo: " + esc(next.title) : "Muốn áp dụng vào danh mục của bạn?"}</h4><p>${next ? esc(next.excerpt) : "Gửi danh mục qua Zalo, tôi review miễn phí trong 24 giờ."}</p></div>
     <a class="btn ${next ? "btn-outline" : "btn-primary"}" href="${next ? `/bai-viet/${next.slug}/` : contactUrl}"${next ? "" : ext(contactUrl)}>${next ? "Đọc tiếp" : "Nhắn Zalo"}</a></div>
@@ -341,29 +342,8 @@ ${related.length ? `<section class="bg-soft"><div class="wrap"><div class="sec-t
 
 /* ---------- 404, search index, sitemap ---------- */
 
-// ---- Báo cáo PTKT (dữ liệu từ vnstock-analyzer) ----
-const PTKT_LIVE = cfg.ptktDataUrl || "https://raw.githubusercontent.com/quagtm/vnstock-analyzer/gh-pages/public/data.json";
-{
-  let snap = null;
-  try { const r = await fetch(PTKT_LIVE, { signal: AbortSignal.timeout(15000) }); if (r.ok) snap = await r.json(); } catch (e) {}
-  if (!snap) snap = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "ptkt-snapshot.json"), "utf8"));
-  if (snap.__global__) delete snap.__global__.raw_stocks;
-  write("ptkt-data.json", JSON.stringify(snap));
-  fs.mkdirSync(path.join(OUT, "vendor"), { recursive: true });
-  fs.copyFileSync(path.join(ROOT, "node_modules", "marked", "marked.min.js"), path.join(OUT, "vendor", "marked.min.js"));
-}
-write("bao-cao-ptkt/index.html", layout({ title: `Báo cáo phân tích kỹ thuật VN-Index hôm nay | ${cfg.name}`, desc: "Báo cáo phân tích kỹ thuật VN-Index, VN30, VN100 cập nhật sau mỗi phiên: điểm sức mạnh kỹ thuật, kịch bản, dòng tiền, Smart Money, tín hiệu mua bán.", active: "bao-cao", canonical: "/bao-cao-ptkt/", body: `
-<div class="phead"><div class="wrap"><span class="eyebrow">Báo cáo PTKT</span><h1>Báo cáo phân tích kỹ thuật thị trường</h1><p>Tự động cập nhật sau mỗi phiên giao dịch từ công cụ phân tích của ${esc(cfg.brand)}. <b data-date>Đang tải dữ liệu...</b></p></div></div>
-<section class="ptkt" data-ptkt data-live="${PTKT_LIVE}"><div class="wrap">
-  <div class="ptkt-tabs"><button data-idx="VNINDEX">VN-Index</button><button data-idx="VN30">VN30</button><button data-idx="VN100">VN100</button><a class="btn btn-primary btn-sm" href="${cfg.toolUrl}"${ext(cfg.toolUrl)}>Mở công cụ PTKT đầy đủ</a></div>
-  <div data-body><div class="ptkt-loading">Đang tải báo cáo...</div></div>
-  <div class="cta-bar" style="margin-top:28px"><div><h3>Cần nhận định riêng cho danh mục của bạn?</h3><p><b class="hl">Nhắn Zalo để được review miễn phí.</b></p></div><a class="btn btn-primary" href="${contactUrl}"${ext(contactUrl)}>Nhắn Zalo</a></div>
-  <p class="muted small" style="margin-top:16px">Báo cáo được tạo tự động theo bộ quy tắc kỹ thuật cố định, chỉ mang tính tham khảo, không phải khuyến nghị mua bán.</p>
-</div></section>
-<script src="/vendor/marked.min.js"></script><script src="/ptkt.js"></script>` }));
-
 write("404.html", layout({ title: "Không tìm thấy trang", desc: "", body: `<div class="phead"><div class="wrap"><h1>Không tìm thấy trang</h1><p>Trang bạn tìm không tồn tại hoặc đã đổi địa chỉ.</p><p style="margin-top:20px"><a class="btn btn-primary" href="/kien-thuc/">Về thư viện kiến thức</a></p></div></div><section></section>` }));
 write("search.json", JSON.stringify(articles.map(a => ({ t: a.title, e: a.excerpt, s: a.slug, c: CATS[a.category].name, k: (a.keywords || []).join(" ") }))));
-write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["/", "/bao-cao-ptkt/", "/kien-thuc/", ...cfg.categories.map(c => `/kien-thuc/${c.id}/`), ...articles.map(a => `/bai-viet/${a.slug}/`)].map(u => `<url><loc>${cfg.url}${u}</loc></url>`).join("")}</urlset>`);
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["/", "/kien-thuc/", ...cfg.categories.map(c => `/kien-thuc/${c.id}/`), ...articles.map(a => `/bai-viet/${a.slug}/`)].map(u => `<url><loc>${cfg.url}${u}</loc></url>`).join("")}</urlset>`);
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${cfg.url}/sitemap.xml\n`);
 console.log(`Built ${articles.length} articles -> public/`);

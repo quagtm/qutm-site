@@ -14,6 +14,15 @@
   "openAccountUrl": "https://chungkhoanmb.go.link/5CW1t",
   "categories": [
     {
+      "id": "ban-tin-ptkt",
+      "name": "Bản tin PTKT",
+      "short": "Bản tin",
+      "navLabel": "Bản tin PTKT",
+      "desc": "Bản tin phân tích kỹ thuật và chiến lược cho phiên kế tiếp, cập nhật sau mỗi ngày giao dịch.",
+      "color": "#1f8a63",
+      "daily": true
+    },
+    {
       "id": "phan-tich-ky-thuat",
       "name": "Phân tích kỹ thuật",
       "short": "PTKT",
