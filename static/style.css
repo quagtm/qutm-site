@@ -305,3 +305,5 @@ footer.site{background:#1f1d1b;color:#b5a596;padding:52px 0 28px;font-size:14px}
 .end-cta .btn-primary:hover{background:#B87333}
 .prose blockquote strong,.prose blockquote strong a{color:#8f5626;font-weight:800}
 .prose blockquote strong a{text-decoration:underline;text-underline-offset:3px}
+.art-wrap{padding-left:22px;padding-right:22px}
+@media (max-width:600px){.wrap,.art-wrap{padding-left:18px;padding-right:18px}}
