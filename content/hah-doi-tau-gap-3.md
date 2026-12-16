@@ -25,6 +25,8 @@ keywords: [hah, hai an, van tai bien, doi tau, container, teu, dcf, dinh gia, ph
 | ROE 4 quý | khoảng 25% |
 | Doanh thu / LNST cổ đông mẹ 9T2026 | 4.218 tỷ (+11%) / 1.001 tỷ (+11%) |
 | Kế hoạch LNST 2026 | 1.250 tỷ đồng, đã hoàn thành khoảng 95% sau 9 tháng |
+| Giá thuê tàu 1.800 TEU / HARPEX (11/12) | 40.500 USD/ngày / 2.589 điểm |
+| Chỉ số cước Đông Nam Á SEAFI (11/12) | 5.920,89 điểm (-0,8% so với tuần trước) |
 | Giá trị DCF kịch bản cơ sở | khoảng 81.600 đồng/cp (pha loãng) |
 
 ## 1. Đội tàu hiện tại: 21 tàu, gần 36.000 TEU
@@ -128,16 +130,50 @@ Lưu ý khoảng 63% giá trị doanh nghiệp đến từ giá trị cuối k�
 
 **Câu chuyện đầu tư:** mua HAH hôm nay là trả giá của một doanh nghiệp "đỉnh chu kỳ" để sở hữu một đội tàu lớn gấp 3 sau hai năm, kèm quyền mua cổ phiếu giá 20.000 đồng qua chứng quyền. Phần thưởng đến nếu (1) giá cước và giá thuê tàu không sụp đổ trong 2028-2029 và (2) HAH ký được hợp đồng cho thuê dài hạn cho tàu mới trước khi nhận tàu.
 
-## 7. Rủi ro cần theo dõi
+## 7. Cập nhật giá cước và giá thuê tàu (tuần 11/12/2026)
 
-- **Chu kỳ giá cước.** Cước container nội Á và giá thuê tàu đạt đỉnh trong 2026 nhờ căng thẳng địa chính trị và đã hạ nhiệt. Lượng tàu mới toàn cầu giao trong 2027-2029 rất lớn, có thể gây áp lực cung đúng lúc HAH nhận tàu.
+### Giá thuê tàu định hạn: đi ngang ở vùng cao, cỡ feeder nhích lên
+
+Theo Harper Petersen, chỉ số giá thuê tàu container **HARPEX đạt 2.589 điểm ngày 11/12/2026**, không đổi so với tuần trước và cao hơn 4 điểm so với cuối tháng 11. Giá thuê tàu định hạn kỳ hạn 6-12 tháng, tính theo USD/ngày:
+
+| Cỡ tàu | 20/11 | 27/11 | 04/12 | 11/12 | Tàu HAH tương ứng |
+|---|---|---|---|---|---|
+| 1.100 TEU | 18.500 | 18.500 | 18.500 | 18.500 | Feeder nhỏ |
+| 1.700 TEU | 35.000 | 35.000 | 36.000 | 36.000 | Feeder chủ lực |
+| 1.800 TEU | 38.000 | 38.000 | 39.500 | **40.500** | Feeder chủ lực, 2 tàu 1.928 TEU (2029) |
+| 2.700 TEU | 49.000 | 49.000 | 49.000 | 49.000 | Green Time, Buxmelody |
+| 3.500 TEU | 52.000 | 52.000 | 52.000 | 52.000 | Haian Gamma, 4 tàu 3.000 TEU (2028) |
+| 6.500 TEU | 76.000 | 76.000 | 76.000 | 76.000 | 4 tàu 7.165 TEU (2028) |
+| 8.500 TEU | 83.000 | 83.000 | 83.000 | 83.000 | 4 tàu 7.165 TEU (2028) |
+| **HARPEX** | 2.585 | 2.585 | 2.589 | **2.589** | |
+
+<figure>
+<svg viewBox="0 0 720 426" role="img" aria-label="Giá thuê tàu container định hạn theo cỡ tàu" style="width:100%;height:auto;font-family:inherit"><text x="0" y="20" font-size="15" font-weight="700" fill="#2C2A28">Giá thuê tàu định hạn 6-12 tháng, USD/ngày (11/12/2026)</text><text x="80" y="65" font-size="13.5" text-anchor="end" fill="#6B5A4D">700 TEU</text><rect x="90" y="50" width="57.8" height="22" rx="4" fill="#E7D4C2"/><text x="155.8" y="66" font-size="13.5" font-weight="700" fill="#2C2A28">10.000</text><text x="80" y="99" font-size="13.5" text-anchor="end" fill="#6B5A4D">1.100 TEU</text><rect x="90" y="84" width="106.9" height="22" rx="4" fill="#B87333"/><text x="204.9" y="100" font-size="13.5" font-weight="700" fill="#2C2A28">18.500</text><text x="80" y="133" font-size="13.5" text-anchor="end" fill="#6B5A4D">1.700 TEU</text><rect x="90" y="118" width="208.0" height="22" rx="4" fill="#B87333"/><text x="306.0" y="134" font-size="13.5" font-weight="700" fill="#2C2A28">36.000</text><text x="80" y="167" font-size="13.5" text-anchor="end" fill="#6B5A4D">1.800 TEU</text><rect x="90" y="152" width="234.0" height="22" rx="4" fill="#B87333"/><text x="332.0" y="168" font-size="13.5" font-weight="700" fill="#2C2A28">40.500</text><text x="80" y="201" font-size="13.5" text-anchor="end" fill="#6B5A4D">2.500 TEU</text><rect x="90" y="186" width="271.6" height="22" rx="4" fill="#E7D4C2"/><text x="369.6" y="202" font-size="13.5" font-weight="700" fill="#2C2A28">47.000</text><text x="80" y="235" font-size="13.5" text-anchor="end" fill="#6B5A4D">2.700 TEU</text><rect x="90" y="220" width="283.1" height="22" rx="4" fill="#B87333"/><text x="381.1" y="236" font-size="13.5" font-weight="700" fill="#2C2A28">49.000</text><text x="80" y="269" font-size="13.5" text-anchor="end" fill="#6B5A4D">3.500 TEU</text><rect x="90" y="254" width="300.4" height="22" rx="4" fill="#B87333"/><text x="398.4" y="270" font-size="13.5" font-weight="700" fill="#2C2A28">52.000</text><text x="80" y="303" font-size="13.5" text-anchor="end" fill="#6B5A4D">4.250 TEU</text><rect x="90" y="288" width="352.4" height="22" rx="4" fill="#E7D4C2"/><text x="450.4" y="304" font-size="13.5" font-weight="700" fill="#2C2A28">61.000</text><text x="80" y="337" font-size="13.5" text-anchor="end" fill="#6B5A4D">6.500 TEU</text><rect x="90" y="322" width="439.1" height="22" rx="4" fill="#B87333"/><text x="537.1" y="338" font-size="13.5" font-weight="700" fill="#2C2A28">76.000</text><text x="80" y="371" font-size="13.5" text-anchor="end" fill="#6B5A4D">8.500 TEU</text><rect x="90" y="356" width="479.6" height="22" rx="4" fill="#B87333"/><text x="577.6" y="372" font-size="13.5" font-weight="700" fill="#2C2A28">83.000</text><rect x="90" y="393" width="14" height="14" rx="3" fill="#B87333"/><text x="110" y="404" font-size="13" fill="#6B5A4D">Cỡ tàu HAH đang có hoặc sắp nhận</text><rect x="370" y="393" width="14" height="14" rx="3" fill="#E7D4C2"/><text x="390" y="404" font-size="13" fill="#6B5A4D">Cỡ tàu khác</text></svg>
+<figcaption>Nguồn: Harper Petersen, số liệu ngày 11/12/2026.</figcaption>
+</figure>
+
+Đọc số liệu:
+
+- **Nhóm 1.700-1.800 TEU là nhóm duy nhất tăng rõ**: tàu 1.800 TEU lên 40.500 USD/ngày, tăng 2.500 USD (khoảng 6,6%) sau ba tuần. Đây đúng là cỡ tàu chủ lực của HAH, nên các hợp đồng cho thuê đáo hạn và tái ký trong 2027 có thể được giá tốt hơn.
+- **Tàu cỡ lớn giữ giá**: nhóm 6.500-8.500 TEU đứng yên ở 76.000-83.000 USD/ngày. Tàu 7.165 TEU của HAH nằm giữa hai cỡ này. Nếu giá thuê giữ được quanh 76.000 USD/ngày đến lúc nhận tàu, mỗi tàu tạo khoảng 27,7 triệu USD doanh thu cho thuê một năm (76.000 x 365 ngày), chưa trừ chi phí vận hành. Đây là phép tính minh họa, không phải dự báo: tàu chỉ về đội năm 2028, khi lượng tàu mới toàn cầu giao nhiều.
+- Chỉ nhóm tàu rất nhỏ 700 TEU giảm, từ 11.000 xuống 10.000 USD/ngày. HAH không có tàu cỡ này.
+
+### Cước tuyến nội Á: đi ngang, giảm nhẹ
+
+Chỉ số cước Đông Nam Á **SEAFI** (cước giao ngay hàng container xuất từ Thượng Hải đi Đông Nam Á, gồm các cảng Singapore, TP.HCM, Laem Chabang và Manila) đạt **5.920,89 điểm ngày 11/12/2026**, giảm 46,96 điểm (khoảng -0,8%) so với 5.967,86 điểm ngày 04/12. Mức giảm nhỏ cho thấy cước tuyến nội Á đang đi ngang ở vùng cao, chưa có dấu hiệu sụt mạnh. Giai đoạn trước Tết Nguyên đán (06/02/2027) thường là mùa cao điểm của tuyến nội Á, nên cước có thể được hỗ trợ trong tháng 1.
+
+**Ý nghĩa với HAH:** giá thuê tàu định hạn giữ vùng cao giúp mảng cho thuê (65% sức chở) có dòng tiền ổn định trong 2027, năm không có tàu mới. Mảng tự khai thác tuyến nội Á hưởng lợi từ cước SEAFI còn cao, nhưng biên lợi nhuận vẫn chịu áp lực từ giá nhiên liệu. Hai chỉ số cần theo dõi hàng tuần: **giá thuê tàu 1.700-1.800 TEU** và **SEAFI**.
+
+## 8. Rủi ro cần theo dõi
+
+- **Chu kỳ giá cước.** Cước container nội Á và giá thuê tàu đạt đỉnh trong 2026 nhờ căng thẳng địa chính trị; đến giữa tháng 12/2026 cả hai đi ngang ở vùng cao (mục 7). Lượng tàu mới toàn cầu giao trong 2027-2029 rất lớn, có thể gây áp lực cung đúng lúc HAH nhận tàu.
 - **Giá nhiên liệu.** Quý III/2026 biên lãi gộp giảm còn khoảng 35,5% do chi phí nhiên liệu tăng 17% trong khi doanh thu chỉ tăng 5%.
 - **Năm 2027 trống tàu mới** trong khi capex lên đỉnh khoảng 3.000 tỷ đồng: dòng tiền tự do âm, áp lực vay nợ.
 - **Pha loãng.** Chứng quyền có thể làm số cổ phiếu gần gấp đôi. Cổ đông không tham gia mua trái phiếu sẽ chịu thiệt.
 - **Tỷ giá và lãi suất.** Tàu mua bằng USD, một phần tài trợ bằng nợ vay.
 - **Rủi ro thực thi.** Lần đầu HAH khai thác tàu cỡ 7.165 TEU, cần tìm được khách thuê phù hợp.
 
-## 8. Các mốc cần theo dõi
+## 9. Các mốc cần theo dõi
 
 | Thời điểm | Sự kiện |
 |---|---|
