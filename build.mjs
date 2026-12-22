@@ -6,6 +6,22 @@ import matter from "gray-matter";
 import { marked } from "marked";
 
 import { renderCard } from "./card.mjs";
+// Tô màu mã cổ phiếu trong bản tin: tăng xanh, giảm đỏ, tham chiếu vàng cam.
+// Nhận dạng "MÃ (+1,2%)", "MÃ (-3,4%)", "MÃ (0%)", "MÃ tăng trần", "MÃ giảm sàn", "MÃ đứng giá".
+function tkColor(html) {
+  const cls = v => { const x = parseFloat(v.replace("−", "-").replace(",", ".")); return x > 0 ? "up" : x < 0 ? "dn" : "ref"; };
+  const known = {};
+  const out = html.split(/(<[^>]+>)/).map(t => t.startsWith("<") ? t : t
+    .replace(/\b([A-Z][A-Z0-9]{2})\s*\(([+\-−]?\d+(?:[.,]\d+)?)\s*%\)/g, (m, tk, v) => `<span class="tk ${known[tk] = cls(v)}">${tk} (${v}%)</span>`)
+    .replace(/\b([A-Z][A-Z0-9]{2})(\s+)(tăng trần|giảm sàn|đứng giá|đi ngang ở tham chiếu)/g, (m, tk, sp, w) => `<span class="tk ${known[tk] = /trần/.test(w) ? "up" : /sàn/.test(w) ? "dn" : "ref"}">${tk}</span>${sp}${w}`)
+  );
+  // Các lần nhắc lại cùng mã (không kèm %) dùng chung màu của mã đó
+  let inTk = false;
+  return out.map(t => {
+    if (t.startsWith("<")) { if (/^<span class="tk /.test(t)) inTk = true; else if (t === "</span>" && inTk) inTk = false; return t; }
+    return inTk ? t : t.replace(/\b([A-Z][A-Z0-9]{2})\b/g, (m, tk) => known[tk] ? `<span class="tk ${known[tk]}">${tk}</span>` : m);
+  }).join("").replace(/<(span class="tk [a-z]+")>([^<]*)<span class="tk [a-z]+">([^<]*)<\/span>([^<]*)<\/span>/g, "<$1>$2$3$4</span>");
+}
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(ROOT, "public");
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
@@ -171,7 +187,7 @@ const articles = fs.readdirSync(path.join(ROOT, "content")).filter(f => f.endsWi
     return `<h${level} id="${id}">${text}</h${level}>`;
   };
   renderer.table = (header, body) => `<div style="overflow-x:auto"><table><thead>${header}</thead><tbody>${body}</tbody></table></div>`;
-  const html = marked.parse(content, { renderer }).replace(/<!--\s*card:\s*([\w./-]+\.json)\s*-->/g, (_, f) => renderCard(JSON.parse(fs.readFileSync(path.join(ROOT, "data", "ban-tin", path.basename(f)), "utf8"))));
+  const html = (data.category === "ban-tin-ptkt" ? tkColor(marked.parse(content, { renderer })) : marked.parse(content, { renderer })).replace(/<!--\s*card:\s*([\w./-]+\.json)\s*-->/g, (_, f) => renderCard(JSON.parse(fs.readFileSync(path.join(ROOT, "data", "ban-tin", path.basename(f)), "utf8"))));
   const words = content.split(/\s+/).length;
   return { ...data, slug: data.slug || f.replace(/\.md$/, ""), html, toc, minutes: Math.max(3, Math.round(words / 220)), order: data.order ?? 99, date: data.date ? new Date(data.date) : new Date() };
 }).sort((a, b) => b.date - a.date || a.order - b.order);

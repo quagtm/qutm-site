@@ -83,10 +83,10 @@ function chart(spec, ind, n) {
   }
   // giá hiện tại và đường QW
   const last = ind.C[N - 1], q = ind.qw[N - 1];
-  s += `<line x1="${padL}" x2="${W - padR}" y1="${Y(last)}" y2="${Y(last)}" stroke="#c9b6ff" stroke-dasharray="2 4"/>`;
+  s += `<line x1="${padL}" x2="${W - padR}" y1="${Y(last)}" y2="${Y(last)}" stroke="${last > ind.C[N - 2] ? "#5fe3b3" : last < ind.C[N - 2] ? "#ff8aa3" : "#f5c15a"}" stroke-dasharray="2 4"/>`;
   const tag = (v, bg, fg) => `<rect x="${W - padR + 4}" y="${Y(v) - 13}" width="${padR - 6}" height="26" rx="5" fill="${bg}"/><text x="${W - 6 - (padR - 6) / 2 + 2}" y="${Y(v) + 6}" text-anchor="middle" class="tg" fill="${fg}">${vn(v)}</text>`;
   if (q != null && Math.abs(Y(q) - Y(last)) > 28) s += tag(q, ind.state[N - 1] === 1 ? "#16a874" : "#d43d5d", "#fff");
-  s += tag(last, "#a77bf3", "#fff");
+  const pc = last > ind.C[N - 2] ? "#16a874" : last < ind.C[N - 2] ? "#d43d5d" : "#d99a1e"; s += tag(last, pc, "#fff");
   // khối lượng
   const vis20 = vis(ind.V), vmax = Math.max(...vis20);
   const VY = v => vTop + vH - v / vmax * vH;
@@ -117,7 +117,7 @@ export function renderCard(spec) {
   return `<figure class="bt-card" id="the-${esc(spec.ticker.toLowerCase())}">
   <div class="bt-head">
     <div><span class="bt-eyebrow">Phân tích kỹ thuật · ${esc(dmy)}</span><div class="bt-tk">${esc(spec.ticker)}</div><div class="bt-co">${esc(spec.name)} · ${esc(spec.exchange)}${spec.sector ? " · " + esc(spec.sector) : ""}</div></div>
-    <div class="bt-px"><div class="bt-price">${vn(last)}</div><div class="bt-chg ${chg >= 0 ? "up" : "dn"}">${chg >= 0 ? "+" : ""}${vn(chg)} (${chg >= 0 ? "+" : ""}${vn(pct, 2)}%)${ceil ? " · Trần" : floor ? " · Sàn" : ""}</div><span class="bt-sig ${sigCls}">Tín hiệu QW: ${esc(signal)}</span><div class="bt-vol">KL ${vn(ind.V[N - 1] / 1e6, 2)} triệu cp, ${volRatio >= 1 ? `gấp ${vn(volRatio, 1)} lần` : `bằng ${vn(volRatio * 100)}%`} TB 20 phiên</div></div>
+    <div class="bt-px ${chg > 0 ? "up" : chg < 0 ? "dn" : "ref"}"><div class="bt-price">${vn(last)}</div><div class="bt-chg">${chg >= 0 ? "+" : ""}${vn(chg)} (${chg >= 0 ? "+" : ""}${vn(pct, 2)}%)${ceil ? " · Trần" : floor ? " · Sàn" : ""}</div><span class="bt-sig ${sigCls}">Tín hiệu QW: ${esc(signal)}</span><div class="bt-vol">KL ${vn(ind.V[N - 1] / 1e6, 2)} triệu cp, ${volRatio >= 1 ? `gấp ${vn(volRatio, 1)} lần` : `bằng ${vn(volRatio * 100)}%`} TB 20 phiên</div></div>
   </div>
   <div class="bt-chart">${chart(spec, ind, Math.min(spec.sessions || 60, N - 1))}</div>
   <div class="bt-grid">${(spec.sections || []).map(box).join("")}

@@ -50,3 +50,5 @@ Mỗi bản tin gồm 2 file:
    MA20, MA50, đường QW, RSI14, KL TB20, tín hiệu QW, trần/sàn được tính tự động.
 
 `scripts/bt_prepare.py <file SSI>` chuyển dữ liệu giá SSI sang mảng `ohlcv` và in tóm tắt chỉ báo.
+
+Tô màu mã cổ phiếu trong bản tin (tự động khi build): viết mã kèm % thay đổi trong ngoặc, ví dụ `VPB (-4,3%)`, `VJC (+3,6%)`, `REE (0,0%)`. Tăng hiện màu xanh, giảm màu đỏ, đứng giá tham chiếu màu vàng cam. `MÃ tăng trần` thành xanh, `MÃ giảm sàn` thành đỏ, `MÃ đứng giá` thành vàng cam. Các lần nhắc lại cùng mã trong bài dùng chung màu.
