@@ -102,6 +102,9 @@ function chart(spec, ind, n) {
 
 export function renderCard(spec) {
   const rows = spec.ohlcv, N = rows.length, ind = indicators(rows);
+  // Từ 28/12/2026 cổ phiếu niêm yết HNX chuyển sang HOSE (biên độ ±7%)
+  const ymd = d => d.split("/").reverse().join("");
+  if (spec.exchange === "HNX" && ymd(rows[N - 1][0]) >= "20261228") spec = { ...spec, exchange: "HOSE" };
   const last = ind.C[N - 1], ref = ind.C[N - 2], chg = last - ref, pct = chg / ref * 100;
   const lim = LIMIT[spec.exchange] || 7;
   const ceil = spec.ceiling ?? pct >= lim - 0.35, floor = spec.floor ?? pct <= -(lim - 0.35);
