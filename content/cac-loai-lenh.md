@@ -27,17 +27,16 @@ Bạn chỉ định rõ mức giá muốn mua hoặc bán. Lệnh chỉ khớp �
 
 ## Lệnh ATO và ATC
 
-- **ATO**: đặt trong phiên khớp lệnh định kỳ mở cửa (chỉ có trên HOSE), khớp tại giá mở cửa.
+- **ATO**: đặt trong phiên khớp lệnh định kỳ mở cửa trên HOSE, khớp tại giá mở cửa. Từ 28/12/2026, các cổ phiếu chuyển từ HNX sang HOSE cũng có phiên ATO.
 - **ATC**: đặt trong phiên khớp lệnh định kỳ đóng cửa, khớp tại giá đóng cửa.
 
 Hai lệnh này được ưu tiên khớp trước lệnh LO trong phiên định kỳ, nhưng bạn **không biết trước giá khớp**. Chúng phù hợp khi bạn chắc chắn muốn mua hoặc bán trong phiên đó và chấp nhận mọi mức giá, ví dụ cần cắt lỗ dứt khoát.
 
-## Lệnh thị trường (MP, MTL, MOK, MAK)
+## Lệnh thị trường (MP)
 
 Lệnh mua hoặc bán ngay tại mức giá tốt nhất đang có trên thị trường, trong phiên khớp lệnh liên tục.
 
 - **MP** trên HOSE: khớp ngay với các mức giá đối ứng tốt nhất, phần chưa khớp có thể chuyển thành lệnh LO.
-- Trên HNX có các biến thể **MTL, MOK, MAK** với cách xử lý phần chưa khớp khác nhau.
 
 **Rủi ro**: với cổ phiếu thanh khoản thấp, lệnh thị trường có thể quét qua nhiều bước giá và khớp ở mức rất xa so với giá bạn nhìn thấy.
 
@@ -53,6 +52,6 @@ Nhiều công ty chứng khoán cung cấp thêm các lệnh như **lệnh dừn
 | Từ 10.000đ đến dưới 50.000đ | 50đ |
 | Từ 50.000đ trở lên | 100đ |
 
-HNX và UPCoM áp dụng bước giá 100đ cho cổ phiếu. Lệnh đặt sai bước giá sẽ bị hệ thống từ chối.
+Từ 28/12/2026, bảng bước giá này áp dụng cho toàn bộ cổ phiếu niêm yết, gồm cả các mã chuyển từ HNX sang. Cổ phiếu UPCoM áp dụng bước giá 100đ. Lệnh đặt sai bước giá sẽ bị hệ thống từ chối.
 
 > Mặc định hãy dùng lệnh LO. Chỉ dùng lệnh thị trường hoặc ATC khi bạn hiểu rõ rủi ro trượt giá và thực sự cần khớp ngay.

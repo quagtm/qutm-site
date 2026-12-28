@@ -41,7 +41,7 @@ Mỗi bản tin gồm 2 file:
    `title`, `category: ban-tin-ptkt`, `date` (ngày đăng), `session: Phiên dd/mm/yyyy`, `ticker`, `excerpt`, `keywords`.
    Nội dung: `## Thị trường phiên ...`, `## Chiến lược phiên ...`, `## Cổ phiếu tâm điểm: MÃ` rồi dòng `<!--card:YYYY-MM-DD-MÃ.json-->`.
 2. `data/ban-tin/YYYY-MM-DD-MÃ.json` cho thẻ phân tích (vẽ bằng `card.mjs`):
-   - `ticker`, `name`, `exchange` (HOSE/HNX/UPCOM), `sector`, `date` (dd/mm/yyyy phiên dữ liệu), `sessions` (số phiên hiển thị, 40-60)
+   - `ticker`, `name`, `exchange` (HOSE/UPCOM; từ 28/12/2026 cổ phiếu niêm yết HNX đã chuyển sang HOSE), `sector`, `date` (dd/mm/yyyy phiên dữ liệu), `sessions` (số phiên hiển thị, 40-60)
    - `ohlcv`: `[[dd/mm/yyyy, open, high, low, close, volume], ...]` từ cũ đến mới, giá đồng, tối thiểu 70 phiên
    - `zones`: `[{type: "supply"|"demand", lo, hi, label, from: "dd/mm/yyyy"}]`
    - `marks`: `[{date, text, at: "high"|"low"}]` (ví dụ Đỉnh, Đáy, LH, HL), `choch`: `{date, level}`

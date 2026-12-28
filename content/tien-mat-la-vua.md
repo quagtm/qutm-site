@@ -14,7 +14,7 @@ keywords: [tien mat la vua, tien mat, von hoa, net cash, co tuc, pvs, dpm, dcm, 
 
 - **Tiền mặt** = tiền và tương đương tiền + đầu tư tài chính ngắn hạn (chủ yếu là tiền gửi có kỳ hạn), theo báo cáo tài chính quý 3/2026 (số dư ngày 30/09/2026).
 - **Tiền ròng** = tiền mặt trừ toàn bộ nợ vay ngắn hạn và dài hạn.
-- **Vốn hóa** = giá đóng cửa ngày 24/12/2026 (PVS, NTP: 23/12/2026) nhân số cổ phiếu phổ thông, mang tính ước tính.
+- **Vốn hóa** = giá đóng cửa ngày 24/12/2026 (PVS, NTP, VCS: 23/12/2026, phiên cuối trên HNX trước khi chuyển sang HOSE ngày 28/12/2026) nhân số cổ phiếu phổ thông, mang tính ước tính.
 - **Tăng trưởng** so sánh 9 tháng 2026 với 9 tháng 2025. P/E tính trên lợi nhuận cổ đông mẹ 4 quý gần nhất.
 
 ## Bảng tổng hợp

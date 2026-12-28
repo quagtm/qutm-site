@@ -1,22 +1,25 @@
 ---
-title: Quy tắc giao dịch cơ bản trên HOSE, HNX và UPCoM
+title: Quy tắc giao dịch cơ bản trên HOSE và UPCoM
 category: nhap-mon
 order: 1
 level: Nhập môn
 date: 2026-11-30
-excerpt: Ba sàn giao dịch khác nhau ở đâu, biên độ dao động giá, lô giao dịch, giờ giao dịch và chu kỳ thanh toán T+2 - những điều cần biết trước khi đặt lệnh đầu tiên.
-keywords: [hose, hnx, upcom, bien do, lo chan, t+2, gio giao dich, nhap mon]
+excerpt: Từ 28/12/2026 toàn bộ cổ phiếu niêm yết giao dịch trên HOSE. Sàn HOSE và UPCoM khác nhau ở đâu, biên độ dao động giá, lô giao dịch, giờ giao dịch và chu kỳ thanh toán T+2 - những điều cần biết trước khi đặt lệnh đầu tiên.
+keywords: [hose, upcom, chuyen san hnx sang hose, bien do, lo chan, t+2, gio giao dich, nhap mon]
 ---
 
 Trước khi mua cổ phiếu đầu tiên, bạn cần nắm một số luật chơi cơ bản của thị trường chứng khoán Việt Nam. Những quy định này ảnh hưởng trực tiếp đến cách đặt lệnh và quản lý rủi ro hằng ngày.
 
-## Ba sàn giao dịch
+## Hai thị trường giao dịch cổ phiếu
 
-| Sàn | Đặc điểm | Biên độ dao động giá trong ngày |
+| Thị trường | Đặc điểm | Biên độ dao động giá trong ngày |
 |---|---|---|
-| HOSE (Sở GDCK TP.HCM) | Doanh nghiệp lớn, nhiều cổ phiếu vốn hóa cao, chỉ số VN-Index và VN30 | ±7% |
-| HNX (Sở GDCK Hà Nội) | Doanh nghiệp quy mô vừa và nhỏ, chỉ số HNX-Index | ±10% |
-| UPCoM | Doanh nghiệp đại chúng chưa niêm yết, điều kiện công bố thông tin thấp hơn | ±15% |
+| HOSE (Sở GDCK TP.HCM) | Toàn bộ cổ phiếu niêm yết (khoảng 700 mã), chỉ số VN-Index và VN30 | ±7% |
+| UPCoM (do Sở GDCK Hà Nội vận hành) | Doanh nghiệp đại chúng chưa niêm yết, điều kiện công bố thông tin thấp hơn | ±15% |
+
+> **Cập nhật 28/12/2026: cổ phiếu HNX đã chuyển sang HOSE.** Từ ngày 28/12/2026, toàn bộ 299 cổ phiếu niêm yết trên HNX chuyển sang giao dịch tại HOSE. Phiên cuối cùng trên HNX là 23/12/2026, các mã tạm ngừng giao dịch hai ngày 24-25/12. Các mã này áp dụng biên độ ±7% (thay cho ±10%), có thêm phiên ATO và được tính vào VN-Index. HNX-Index, HNX30 và các chỉ số cổ phiếu niêm yết của HNX dừng tính từ 28/12/2026. Sở GDCK Hà Nội chỉ còn vận hành UPCoM, trái phiếu và phái sinh. Nhà đầu tư không cần mở tài khoản mới, số cổ phiếu đang nắm giữ giữ nguyên.
+
+Trên HOSE, cổ phiếu được phân vào **Bảng cổ phiếu Chính (Prime Board)** hoặc **Bảng cổ phiếu Tiêu chuẩn (Standard Board)** theo các tiêu chí vốn điều lệ, tỷ lệ sở hữu nước ngoài, tỷ lệ cổ phiếu tự do chuyển nhượng và tình trạng cảnh báo. Hai bảng có cách giao dịch như nhau.
 
 **Biên độ** tính từ giá tham chiếu, thường là giá đóng cửa phiên trước. Giá cao nhất trong ngày gọi là **giá trần**, thấp nhất là **giá sàn**. Cổ phiếu ngày đầu niêm yết hoặc ngày giao dịch đầu tiên sau thời gian dài tạm ngừng có biên độ riêng.
 
@@ -38,7 +41,7 @@ Lô lẻ thường phát sinh từ cổ tức cổ phiếu hoặc quyền mua ph
 | 14:30 - 14:45 | Khớp lệnh định kỳ đóng cửa (ATC) |
 | 14:45 - 15:00 | Giao dịch thỏa thuận |
 
-HNX và UPCoM có lịch tương tự nhưng không có phiên ATO. Lịch có thể được điều chỉnh theo quy định mới, vì vậy hãy kiểm tra trên ứng dụng giao dịch của công ty chứng khoán.
+Từ 28/12/2026, lịch này áp dụng cho toàn bộ cổ phiếu niêm yết, kể cả các mã chuyển từ HNX sang. Cổ phiếu UPCoM có lịch giao dịch riêng. Lịch có thể được điều chỉnh theo quy định mới, vì vậy hãy kiểm tra trên ứng dụng giao dịch của công ty chứng khoán.
 
 ## Chu kỳ thanh toán T+2
 

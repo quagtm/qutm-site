@@ -54,7 +54,7 @@ Một vài điểm đáng chú ý từ dữ liệu:
 
 ## Ví dụ thực tế: SHS và đỉnh sóng chứng khoán 2021
 
-Năm 2021 là năm bùng nổ của nhóm cổ phiếu chứng khoán, khi thanh khoản toàn thị trường lập kỷ lục và hàng triệu tài khoản mới được mở. Nhiều mã trong ngành tạo đỉnh trong giai đoạn cuối 2021 đến đầu 2022. Cổ phiếu **SHS** (Chứng khoán Sài Gòn - Hà Nội, sàn HNX) là một ví dụ điển hình của mẫu hình **vai đầu vai đỉnh** với đường cổ dốc lên nhẹ.
+Năm 2021 là năm bùng nổ của nhóm cổ phiếu chứng khoán, khi thanh khoản toàn thị trường lập kỷ lục và hàng triệu tài khoản mới được mở. Nhiều mã trong ngành tạo đỉnh trong giai đoạn cuối 2021 đến đầu 2022. Cổ phiếu **SHS** (Chứng khoán Sài Gòn - Hà Nội, khi đó niêm yết trên HNX, từ 28/12/2026 chuyển sang HOSE) là một ví dụ điển hình của mẫu hình **vai đầu vai đỉnh** với đường cổ dốc lên nhẹ.
 
 <figure>
 <svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, sans-serif" font-size="12">
